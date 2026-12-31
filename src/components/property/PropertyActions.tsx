@@ -89,7 +89,7 @@ export function PropertyActions({
   };
 
   const whatsappText = encodeURIComponent(
-    `Hi, I am interested in "${propertyTitle}" (ID: ${propertyId}) on Nivaas Bhopal.`
+    `Hi, I am interested in "${propertyTitle}" (ID: ${propertyId}) on 2x property.`
   );
 
   return (

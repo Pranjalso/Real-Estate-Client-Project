@@ -2,13 +2,13 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Building2, Home, KeyRound, Menu, PlusCircle, Sparkles, Store, X } from "lucide-react";
+import { Building2, Home, KeyRound, Menu, PlusCircle, Store, X } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 
 const NAV_LINKS = [
   { label: "Buy", href: "/properties?purpose=buy", icon: Home },
   { label: "Rent", href: "/properties?purpose=rent", icon: KeyRound },
-  { label: "New Launches", href: "/properties?purpose=new-projects", icon: Sparkles },
+  { label: "New Launches", href: "/properties?purpose=new-projects", icon: Building2 },
   { label: "Commercial", href: "/properties?purpose=commercial", icon: Store },
 ];
 
@@ -25,7 +25,7 @@ export function Navbar() {
           </span>
           <div className="flex flex-col leading-none">
             <span className="text-lg font-bold tracking-tight text-[#1E1B18]">
-              Nivaas Bhopal
+              2x property
             </span>
             <span className="text-[10px] font-medium uppercase tracking-widest text-[#7A6A5D]">
               Bhopal&apos;s PropTech
@@ -73,15 +73,15 @@ export function Navbar() {
         </button>
       </div>
 
-      {/* Mobile Dropdown Menu */}
+      {/* Mobile Overlay Menu (does not push page content down) */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.2 }}
-            className="overflow-hidden border-t border-[#EBDDD1] bg-[#FFF8F1] px-4 py-4 shadow-lg md:hidden"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.18 }}
+            className="absolute left-0 right-0 top-full z-50 border-b border-[#EBDDD1] bg-[#FFF8F1]/98 px-4 py-4 shadow-xl backdrop-blur-md md:hidden"
           >
             <nav className="flex flex-col gap-1.5 text-sm font-semibold text-[#1E1B18]">
               {NAV_LINKS.map((item) => {

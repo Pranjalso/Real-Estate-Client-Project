@@ -75,7 +75,7 @@ export default function LoginPage() {
   };
 
   const onSignUpSubmit = (data: SignUpValues) => {
-    toast.success(`Account created for ${data.fullName}! Welcome to Nivaas Bhopal.`);
+    toast.success(`Account created for ${data.fullName}! Welcome to 2x property.`);
     router.push("/");
   };
 
@@ -97,7 +97,7 @@ export default function LoginPage() {
         <div className="text-center">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF8F1] px-3 py-1 text-xs font-semibold text-[#4A3020] ring-1 ring-[#EBDDD1]">
             <ShieldCheck className="h-3.5 w-3.5 text-[#F2994A]" />
-            Nivaas Bhopal Account
+            2x property Account
           </span>
           <h1 className="mt-3 text-2xl font-bold text-[#1E1B18]">
             {mode === "login" && "Welcome Back"}

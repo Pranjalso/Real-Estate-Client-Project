@@ -160,7 +160,7 @@ export default function PostPropertyPage() {
           Post Your Property
         </h1>
         <p className="mt-1 text-sm text-[#7A6A5D]">
-          List your property on Nivaas Bhopal in 4 simple steps.
+          List your property on 2x property in 4 simple steps.
         </p>
 
         {/* Stepper */}

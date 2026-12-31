@@ -19,7 +19,7 @@ const titilliumWeb = Titillium_Web({
 });
 
 export const metadata: Metadata = {
-  title: "Nivaas Bhopal | Find Your Ideal Home in Bhopal",
+  title: "2x property | Find Your Ideal Home in Bhopal",
   description:
     "Bhopal's smart real estate platform for verified apartments, duplexes, villas, plots, and commercial properties.",
 };

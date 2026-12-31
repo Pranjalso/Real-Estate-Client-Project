@@ -42,7 +42,7 @@ export function Footer() {
               </span>
               <div className="flex flex-col leading-none">
                 <span className="text-lg font-bold tracking-tight text-white">
-                  Nivaas Bhopal
+                  2x property
                 </span>
                 <span className="text-[10px] font-medium uppercase tracking-widest text-[#FFC978]">
                   Bhopal&apos;s PropTech
@@ -124,18 +124,18 @@ export function Footer() {
                 +91 98765 43210
               </a>
               <a
-                href="mailto:support@nivaasbhopal.com"
+                href="mailto:support@2xproperty.com"
                 className="flex items-center gap-2 transition hover:text-[#FFC978]"
               >
                 <Mail className="h-3.5 w-3.5 shrink-0 text-[#FFC978]" />
-                support@nivaasbhopal.com
+                support@2xproperty.com
               </a>
             </div>
           </div>
         </div>
 
         <div className="mt-8 flex flex-col items-center justify-between gap-2 border-t border-[#633F28] pt-6 text-center text-xs text-[#FFF8F1]/70 sm:flex-row sm:text-left">
-          <p>© 2026 Nivaas Bhopal. All rights reserved.</p>
+          <p>© 2026 2x property. All rights reserved.</p>
           <p>Verified &amp; Transparent Real Estate</p>
         </div>
       </div>

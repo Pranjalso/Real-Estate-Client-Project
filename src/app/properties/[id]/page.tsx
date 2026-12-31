@@ -132,7 +132,7 @@ export default async function PropertyDetailPage({
             />
 
             <p className="mt-4 text-center text-xs text-[#7A6A5D]">
-              Direct inquiry • Nivaas Bhopal Verified
+              Direct inquiry • 2x property Verified
             </p>
           </div>
         </div>
