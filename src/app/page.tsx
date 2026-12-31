@@ -93,12 +93,16 @@ export default function HomePage() {
       {/* Trust & Value Bar */}
       <section className="border-b border-[#EBDDD1] bg-white">
         <div className="mx-auto grid max-w-7xl grid-cols-2 gap-4 px-4 py-6 sm:grid-cols-3 sm:px-6 lg:grid-cols-5 lg:px-8">
-          {TRUST_HIGHLIGHTS.map((item) => {
+          {TRUST_HIGHLIGHTS.map((item, idx) => {
             const Icon = item.icon;
             return (
               <div
                 key={item.label}
-                className="flex items-center justify-center gap-2.5 text-center sm:justify-start sm:text-left"
+                className={`flex items-center justify-center gap-2.5 text-center sm:justify-start sm:text-left ${
+                  idx === TRUST_HIGHLIGHTS.length - 1
+                    ? "col-span-2 sm:col-span-1"
+                    : ""
+                }`}
               >
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#FFF8F1] text-[#633F28] ring-1 ring-[#EBDDD1]">
                   <Icon className="h-4 w-4 text-[#F2994A]" />
@@ -125,7 +129,7 @@ export default function HomePage() {
           </div>
           <Link
             href="/properties"
-            className="inline-flex items-center gap-1 text-sm font-semibold text-[#4A3020] transition hover:text-[#F2994A]"
+            className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-sm font-semibold text-[#4A3020] transition hover:text-[#F2994A]"
           >
             View all <ArrowRight className="h-4 w-4" />
           </Link>
@@ -165,7 +169,7 @@ export default function HomePage() {
           </div>
           <Link
             href="/properties"
-            className="inline-flex items-center gap-1 text-sm font-semibold text-[#4A3020] transition hover:text-[#F2994A]"
+            className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-sm font-semibold text-[#4A3020] transition hover:text-[#F2994A]"
           >
             View all <ArrowRight className="h-4 w-4" />
           </Link>
@@ -192,7 +196,7 @@ export default function HomePage() {
             </div>
             <Link
               href="/properties"
-              className="inline-flex items-center gap-1 text-sm font-semibold text-[#4A3020] transition hover:text-[#F2994A]"
+              className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-sm font-semibold text-[#4A3020] transition hover:text-[#F2994A]"
             >
               View all <ArrowRight className="h-4 w-4" />
             </Link>
@@ -231,7 +235,7 @@ export default function HomePage() {
           </div>
           <Link
             href="/properties"
-            className="inline-flex items-center gap-1 text-sm font-semibold text-[#4A3020] transition hover:text-[#F2994A]"
+            className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-sm font-semibold text-[#4A3020] transition hover:text-[#F2994A]"
           >
             View all <ArrowRight className="h-4 w-4" />
           </Link>
@@ -257,7 +261,7 @@ export default function HomePage() {
           </div>
           <Link
             href="/properties"
-            className="inline-flex items-center gap-1 text-sm font-semibold text-[#4A3020] transition hover:text-[#F2994A]"
+            className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-sm font-semibold text-[#4A3020] transition hover:text-[#F2994A]"
           >
             View all <ArrowRight className="h-4 w-4" />
           </Link>

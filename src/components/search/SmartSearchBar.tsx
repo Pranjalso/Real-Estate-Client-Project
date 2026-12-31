@@ -325,7 +325,7 @@ export function SmartSearchBar() {
                 setLocationQuery(e.target.value);
                 setOpenDropdown("location");
               }}
-              placeholder="Search locality, landmark or project in Bhopal..."
+              placeholder="Search locality or project in Bhopal..."
               className="w-full bg-transparent text-sm text-[#1E1B18] outline-none placeholder:text-[#7A6A5D]"
             />
           </div>
