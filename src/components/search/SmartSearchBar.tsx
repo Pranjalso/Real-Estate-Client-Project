@@ -233,15 +233,16 @@ export function SmartSearchBar() {
     <div ref={containerRef} className="mx-auto w-full max-w-6xl">
       <form
         onSubmit={handleSearch}
-        className="relative flex flex-col gap-2 rounded-2xl border border-[#E5E7EB] bg-white/95 p-2 shadow-2xl backdrop-blur-md lg:flex-row lg:items-center lg:gap-0 lg:p-2"
+        className="relative z-30 flex flex-col gap-2 rounded-2xl border border-[#E5E7EB] bg-white/95 p-2 shadow-2xl backdrop-blur-md lg:flex-row lg:items-center lg:gap-0 lg:p-2"
       >
         {/* 1. Purpose */}
         <div className="relative lg:w-44">
           <button
             type="button"
-            onClick={() =>
-              setOpenDropdown(openDropdown === "purpose" ? null : "purpose")
-            }
+            onClick={() => {
+              setOpenDropdown(openDropdown === "purpose" ? null : "purpose");
+              setShowMoreFilters(false);
+            }}
             className="flex w-full items-center justify-between gap-2 rounded-xl px-3.5 py-3 text-left text-sm font-semibold text-[#1E1E1E] transition hover:bg-[#FFF8F8]"
           >
             <span className="flex items-center gap-2 truncate">
@@ -277,9 +278,10 @@ export function SmartSearchBar() {
         <div className="relative lg:w-48">
           <button
             type="button"
-            onClick={() =>
-              setOpenDropdown(openDropdown === "type" ? null : "type")
-            }
+            onClick={() => {
+              setOpenDropdown(openDropdown === "type" ? null : "type");
+              setShowMoreFilters(false);
+            }}
             className="flex w-full items-center justify-between gap-2 rounded-xl px-3.5 py-3 text-left text-sm font-medium text-[#1E1E1E] transition hover:bg-[#FFF8F8]"
           >
             <span className="flex items-center gap-2 truncate">
@@ -320,10 +322,14 @@ export function SmartSearchBar() {
             <input
               type="text"
               value={locationQuery}
-              onFocus={() => setOpenDropdown("location")}
+              onFocus={() => {
+                setOpenDropdown("location");
+                setShowMoreFilters(false);
+              }}
               onChange={(e) => {
                 setLocationQuery(e.target.value);
                 setOpenDropdown("location");
+                setShowMoreFilters(false);
               }}
               placeholder="Search locality or project in Bhopal..."
               className="w-full bg-transparent text-sm text-[#1E1E1E] outline-none placeholder:text-[#6B7280]"
@@ -365,9 +371,10 @@ export function SmartSearchBar() {
         <div className="relative lg:w-48">
           <button
             type="button"
-            onClick={() =>
-              setOpenDropdown(openDropdown === "area" ? null : "area")
-            }
+            onClick={() => {
+              setOpenDropdown(openDropdown === "area" ? null : "area");
+              setShowMoreFilters(false);
+            }}
             className="flex w-full items-center justify-between gap-2 rounded-xl px-3.5 py-3 text-left text-sm font-medium text-[#1E1E1E] transition hover:bg-[#FFF8F8]"
           >
             <span className="flex items-center gap-2 truncate">
@@ -431,10 +438,13 @@ export function SmartSearchBar() {
       </form>
 
       {/* Collapsible More Filters Bar */}
-      <div className="mt-3 flex flex-col items-center">
+      <div className="relative z-10 mt-3 flex flex-col items-center">
         <button
           type="button"
-          onClick={() => setShowMoreFilters((prev) => !prev)}
+          onClick={() => {
+            setShowMoreFilters((prev) => !prev);
+            setOpenDropdown(null);
+          }}
           className="inline-flex items-center gap-1.5 rounded-full border border-[#FFE5E5]/40 bg-[#FF2D2D]/75 px-4 py-1.5 text-xs font-semibold text-[#FFF8F8] backdrop-blur-sm transition hover:bg-[#FF2D2D]"
         >
           <SlidersHorizontal className="h-3.5 w-3.5 text-[#FFE5E5]" />
