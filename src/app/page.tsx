@@ -276,7 +276,7 @@ export default function HomePage() {
 
       {/* Promotional Seller CTA Banner */}
       <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-gradient-to-r from-[#FF2D2D] to-[#E02424] p-8 text-white shadow-lg sm:flex-row sm:items-center sm:p-10">
+        <div className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-gradient-to-r from-[#1E1E1E] to-[#2B2B2B] p-8 text-white shadow-lg sm:flex-row sm:items-center sm:p-10">
           <div>
             <span className="text-xs font-semibold uppercase tracking-widest text-[#FFE5E5]">
               For Owners, Builders &amp; Agents
@@ -291,7 +291,7 @@ export default function HomePage() {
           </div>
           <Link
             href="/post-property"
-            className="shrink-0 rounded-xl bg-[#FFE5E5] px-6 py-3 text-sm font-bold text-[#FF2D2D] shadow-sm transition hover:bg-[#0F766E] hover:text-white"
+            className="shrink-0 rounded-xl bg-[#FF2D2D] px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#E02424]"
           >
             Post Property Free
           </Link>

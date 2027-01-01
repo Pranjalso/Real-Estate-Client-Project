@@ -28,9 +28,9 @@ const COMPANY_LINKS = [
 
 export function Footer() {
   return (
-    <footer className="bg-[#FF2D2D] text-[#FFF8F8]">
-      {/* Warm Sunset Top Accent */}
-      <div className="h-1 w-full bg-gradient-to-r from-[#0F766E] via-[#FFE5E5] to-[#0F766E]" />
+    <footer className="bg-[#1E1E1E] text-[#FFF8F8]">
+      {/* Top Accent */}
+      <div className="h-1 w-full bg-gradient-to-r from-[#FF2D2D] via-[#0F766E] to-[#FF2D2D]" />
 
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
         <div className="grid grid-cols-2 gap-8 lg:grid-cols-4 lg:gap-10">
@@ -106,7 +106,7 @@ export function Footer() {
               ))}
             </ul>
 
-            <div className="mt-5 space-y-2 rounded-2xl bg-[#E02424]/45 p-3.5 text-xs text-[#FFF8F8]/90">
+            <div className="mt-5 space-y-2 rounded-2xl bg-[#2A2A2A] p-3.5 text-xs text-[#FFF8F8]/90">
               <p className="flex items-center gap-2">
                 <MapPin className="h-3.5 w-3.5 shrink-0 text-[#FFE5E5]" />
                 MP Nagar Zone II, Bhopal, M.P.
@@ -129,7 +129,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col items-center justify-between gap-2 border-t border-[#E02424] pt-6 text-center text-xs text-[#FFF8F8]/70 sm:flex-row sm:text-left">
+        <div className="mt-8 flex flex-col items-center justify-between gap-2 border-t border-[#333333] pt-6 text-center text-xs text-[#FFF8F8]/70 sm:flex-row sm:text-left">
           <p>© 2026 2XPROPERTIES. All rights reserved.</p>
           <p>Verified &amp; Transparent Real Estate</p>
         </div>
