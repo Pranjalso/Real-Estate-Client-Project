@@ -89,7 +89,7 @@ export function PropertyActions({
   };
 
   const whatsappText = encodeURIComponent(
-    `Hi, I am interested in "${propertyTitle}" (ID: ${propertyId}) on 2x property.`
+    `Hi, I am interested in "${propertyTitle}" (ID: ${propertyId}) on 2XPROPERTIES.`
   );
 
   return (
@@ -98,34 +98,34 @@ export function PropertyActions({
       <div className="grid grid-cols-2 gap-2.5">
         <a
           href="tel:+919876543210"
-          className="flex items-center justify-center gap-2 rounded-xl bg-[#4A3020] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#633F28]"
+          className="flex items-center justify-center gap-2 rounded-xl bg-[#FF2D2D] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#E02424]"
         >
-          <Phone className="h-4 w-4 text-[#FFC978]" />
+          <Phone className="h-4 w-4 text-[#FFE5E5]" />
           Call Now
         </a>
         <a
           href={`https://wa.me/919876543210?text=${whatsappText}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center justify-center gap-2 rounded-xl border border-[#6F8F72] bg-[#6F8F72]/10 px-4 py-3 text-sm font-semibold text-[#1E1B18] transition hover:bg-[#6F8F72]/20"
+          className="flex items-center justify-center gap-2 rounded-xl border border-[#0F766E] bg-[#0F766E]/10 px-4 py-3 text-sm font-semibold text-[#1E1E1E] transition hover:bg-[#0F766E]/20"
         >
-          <MessageCircle className="h-4 w-4 text-[#6F8F72]" />
+          <MessageCircle className="h-4 w-4 text-[#0F766E]" />
           WhatsApp
         </a>
       </div>
 
       {/* Schedule Site Visit Dialog */}
       <Dialog open={visitOpen} onOpenChange={setVisitOpen}>
-        <DialogTrigger className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#EBDDD1] bg-white px-4 py-3 text-sm font-semibold text-[#4A3020] transition hover:border-[#F2994A] hover:bg-[#FFF8F1]">
-          <Calendar className="h-4 w-4 text-[#F2994A]" />
+        <DialogTrigger className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#E5E7EB] bg-white px-4 py-3 text-sm font-semibold text-[#FF2D2D] transition hover:border-[#0F766E] hover:bg-[#FFF8F8]">
+          <Calendar className="h-4 w-4 text-[#0F766E]" />
           Schedule a Site Visit
         </DialogTrigger>
-        <DialogContent className="border-[#EBDDD1] bg-[#FFF8F1] sm:max-w-md">
+        <DialogContent className="border-[#E5E7EB] bg-[#FFF8F8] sm:max-w-md">
           <DialogHeader>
-            <DialogTitle className="text-[#1E1B18]">
+            <DialogTitle className="text-[#1E1E1E]">
               Schedule a Site Visit
             </DialogTitle>
-            <DialogDescription className="text-[#7A6A5D]">
+            <DialogDescription className="text-[#6B7280]">
               {propertyTitle}
             </DialogDescription>
           </DialogHeader>
@@ -137,10 +137,10 @@ export function PropertyActions({
               <input
                 {...visitForm.register("fullName")}
                 placeholder="Full Name"
-                className="w-full rounded-xl border border-[#EBDDD1] bg-white px-3 py-2.5 text-sm text-[#1E1B18] outline-none"
+                className="w-full rounded-xl border border-[#E5E7EB] bg-white px-3 py-2.5 text-sm text-[#1E1E1E] outline-none"
               />
               {visitForm.formState.errors.fullName && (
-                <p className="mt-1 text-xs text-[#E06B5D]">
+                <p className="mt-1 text-xs text-[#B91C1C]">
                   {visitForm.formState.errors.fullName.message}
                 </p>
               )}
@@ -149,10 +149,10 @@ export function PropertyActions({
               <input
                 {...visitForm.register("mobile")}
                 placeholder="10-digit Mobile Number"
-                className="w-full rounded-xl border border-[#EBDDD1] bg-white px-3 py-2.5 text-sm text-[#1E1B18] outline-none"
+                className="w-full rounded-xl border border-[#E5E7EB] bg-white px-3 py-2.5 text-sm text-[#1E1E1E] outline-none"
               />
               {visitForm.formState.errors.mobile && (
-                <p className="mt-1 text-xs text-[#E06B5D]">
+                <p className="mt-1 text-xs text-[#B91C1C]">
                   {visitForm.formState.errors.mobile.message}
                 </p>
               )}
@@ -162,17 +162,17 @@ export function PropertyActions({
                 <input
                   type="date"
                   {...visitForm.register("visitDate")}
-                  className="w-full rounded-xl border border-[#EBDDD1] bg-white px-3 py-2.5 text-sm text-[#1E1B18] outline-none"
+                  className="w-full rounded-xl border border-[#E5E7EB] bg-white px-3 py-2.5 text-sm text-[#1E1E1E] outline-none"
                 />
                 {visitForm.formState.errors.visitDate && (
-                  <p className="mt-1 text-xs text-[#E06B5D]">
+                  <p className="mt-1 text-xs text-[#B91C1C]">
                     {visitForm.formState.errors.visitDate.message}
                   </p>
                 )}
               </div>
               <select
                 {...visitForm.register("visitTime")}
-                className="w-full rounded-xl border border-[#EBDDD1] bg-white px-3 py-2.5 text-sm text-[#1E1B18] outline-none"
+                className="w-full rounded-xl border border-[#E5E7EB] bg-white px-3 py-2.5 text-sm text-[#1E1E1E] outline-none"
               >
                 <option value="10:00 AM">10:00 AM</option>
                 <option value="11:00 AM">11:00 AM</option>
@@ -184,11 +184,11 @@ export function PropertyActions({
               {...visitForm.register("notes")}
               rows={2}
               placeholder="Additional message (optional)"
-              className="w-full rounded-xl border border-[#EBDDD1] bg-white px-3 py-2 text-sm text-[#1E1B18] outline-none"
+              className="w-full rounded-xl border border-[#E5E7EB] bg-white px-3 py-2 text-sm text-[#1E1E1E] outline-none"
             />
             <button
               type="submit"
-              className="w-full rounded-xl bg-[#4A3020] py-2.5 text-sm font-semibold text-white transition hover:bg-[#633F28]"
+              className="w-full rounded-xl bg-[#FF2D2D] py-2.5 text-sm font-semibold text-white transition hover:bg-[#E02424]"
             >
               Submit Site Visit Request
             </button>
@@ -198,16 +198,16 @@ export function PropertyActions({
 
       {/* Send Enquiry Dialog */}
       <Dialog open={enquiryOpen} onOpenChange={setEnquiryOpen}>
-        <DialogTrigger className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#EBDDD1] bg-white px-4 py-3 text-sm font-semibold text-[#4A3020] transition hover:border-[#F2994A] hover:bg-[#FFF8F1]">
-          <Send className="h-4 w-4 text-[#F2994A]" />
+        <DialogTrigger className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#E5E7EB] bg-white px-4 py-3 text-sm font-semibold text-[#FF2D2D] transition hover:border-[#0F766E] hover:bg-[#FFF8F8]">
+          <Send className="h-4 w-4 text-[#0F766E]" />
           Send Enquiry
         </DialogTrigger>
-        <DialogContent className="border-[#EBDDD1] bg-[#FFF8F1] sm:max-w-md">
+        <DialogContent className="border-[#E5E7EB] bg-[#FFF8F8] sm:max-w-md">
           <DialogHeader>
-            <DialogTitle className="text-[#1E1B18]">
+            <DialogTitle className="text-[#1E1E1E]">
               Property Enquiry
             </DialogTitle>
-            <DialogDescription className="text-[#7A6A5D]">
+            <DialogDescription className="text-[#6B7280]">
               {propertyTitle}
             </DialogDescription>
           </DialogHeader>
@@ -219,10 +219,10 @@ export function PropertyActions({
               <input
                 {...enquiryForm.register("fullName")}
                 placeholder="Full Name"
-                className="w-full rounded-xl border border-[#EBDDD1] bg-white px-3 py-2.5 text-sm text-[#1E1B18] outline-none"
+                className="w-full rounded-xl border border-[#E5E7EB] bg-white px-3 py-2.5 text-sm text-[#1E1E1E] outline-none"
               />
               {enquiryForm.formState.errors.fullName && (
-                <p className="mt-1 text-xs text-[#E06B5D]">
+                <p className="mt-1 text-xs text-[#B91C1C]">
                   {enquiryForm.formState.errors.fullName.message}
                 </p>
               )}
@@ -231,17 +231,17 @@ export function PropertyActions({
               <input
                 {...enquiryForm.register("mobile")}
                 placeholder="10-digit Mobile Number"
-                className="w-full rounded-xl border border-[#EBDDD1] bg-white px-3 py-2.5 text-sm text-[#1E1B18] outline-none"
+                className="w-full rounded-xl border border-[#E5E7EB] bg-white px-3 py-2.5 text-sm text-[#1E1E1E] outline-none"
               />
               {enquiryForm.formState.errors.mobile && (
-                <p className="mt-1 text-xs text-[#E06B5D]">
+                <p className="mt-1 text-xs text-[#B91C1C]">
                   {enquiryForm.formState.errors.mobile.message}
                 </p>
               )}
             </div>
             <select
               {...enquiryForm.register("enquiryType")}
-              className="w-full rounded-xl border border-[#EBDDD1] bg-white px-3 py-2.5 text-sm text-[#1E1B18] outline-none"
+              className="w-full rounded-xl border border-[#E5E7EB] bg-white px-3 py-2.5 text-sm text-[#1E1E1E] outline-none"
             >
               <option value="Interested in Buying">Interested in Buying</option>
               <option value="Need More Information">Need More Information</option>
@@ -251,11 +251,11 @@ export function PropertyActions({
               {...enquiryForm.register("message")}
               rows={2}
               placeholder="Message / Additional Requirements"
-              className="w-full rounded-xl border border-[#EBDDD1] bg-white px-3 py-2 text-sm text-[#1E1B18] outline-none"
+              className="w-full rounded-xl border border-[#E5E7EB] bg-white px-3 py-2 text-sm text-[#1E1E1E] outline-none"
             />
             <button
               type="submit"
-              className="w-full rounded-xl bg-[#4A3020] py-2.5 text-sm font-semibold text-white transition hover:bg-[#633F28]"
+              className="w-full rounded-xl bg-[#FF2D2D] py-2.5 text-sm font-semibold text-white transition hover:bg-[#E02424]"
             >
               Submit Enquiry
             </button>

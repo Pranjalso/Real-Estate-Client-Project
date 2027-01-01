@@ -20,17 +20,17 @@ export default function PrivacyPage() {
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
-      <div className="rounded-3xl border border-[#EBDDD1] bg-white p-6 shadow-sm sm:p-10">
-        <h1 className="text-3xl font-bold text-[#1E1B18]">Privacy Policy</h1>
-        <p className="mt-2 text-sm text-[#7A6A5D]">
-          Last updated: December 2026 • 2x property
+      <div className="rounded-3xl border border-[#E5E7EB] bg-white p-6 shadow-sm sm:p-10">
+        <h1 className="text-3xl font-bold text-[#1E1E1E]">Privacy Policy</h1>
+        <p className="mt-2 text-sm text-[#6B7280]">
+          Last updated: December 2026 • 2XPROPERTIES
         </p>
 
         <div className="mt-8 space-y-6">
           {sections.map((sec) => (
             <section key={sec.title}>
-              <h2 className="text-lg font-bold text-[#4A3020]">{sec.title}</h2>
-              <p className="mt-1.5 text-sm leading-relaxed text-[#7A6A5D]">
+              <h2 className="text-lg font-bold text-[#FF2D2D]">{sec.title}</h2>
+              <p className="mt-1.5 text-sm leading-relaxed text-[#6B7280]">
                 {sec.body}
               </p>
             </section>

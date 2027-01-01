@@ -19,7 +19,7 @@ const titilliumWeb = Titillium_Web({
 });
 
 export const metadata: Metadata = {
-  title: "2x property | Find Your Ideal Home in Bhopal",
+  title: "2XPROPERTIES | Find Your Ideal Home in Bhopal",
   description:
     "Bhopal's smart real estate platform for verified apartments, duplexes, villas, plots, and commercial properties.",
 };
@@ -32,7 +32,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${openSans.variable} ${titilliumWeb.variable} flex min-h-screen flex-col bg-[#FFF8F1] text-[#1E1B18] antialiased`}
+        className={`${openSans.variable} ${titilliumWeb.variable} flex min-h-screen flex-col bg-[#FFF8F8] text-[#1E1E1E] antialiased`}
       >
         <Providers>
           <FloatingGradients />

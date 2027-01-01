@@ -47,7 +47,7 @@ export default function HomePage() {
   const recommendedProperties = PROPERTIES.slice(3, 6);
 
   return (
-    <div className="bg-transparent text-[#1E1B18]">
+    <div className="bg-transparent text-[#1E1E1E]">
       {/* Hero Section with Taj Bhopal Sunset Image */}
       <section className="relative flex min-h-[560px] items-center justify-center overflow-hidden py-16 sm:min-h-[620px] sm:py-24">
         {/* Background Images (Responsive Desktop + Mobile) */}
@@ -65,19 +65,19 @@ export default function HomePage() {
         />
 
         {/* Warm Bhopal Sunset Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#1E1B18]/70 via-[#4A3020]/55 to-[#1E1B18]/80" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#1E1E1E]/70 via-[#FF2D2D]/55 to-[#1E1E1E]/80" />
 
         {/* Hero Content & Smart Search Engine */}
         <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-3xl text-center text-white">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#FFC978]/40 bg-[#4A3020]/70 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-[#FFC978] backdrop-blur-sm">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#FFE5E5]/40 bg-[#FF2D2D]/70 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-[#FFE5E5] backdrop-blur-sm">
               Bhopal&apos;s Real Estate Platform
             </span>
             <h1 className="mt-5 text-3xl font-bold tracking-tight text-white drop-shadow-sm sm:text-5xl lg:text-6xl">
               Find Your Ideal Home in{" "}
-              <span className="text-[#FFC978]">Bhopal</span>
+              <span className="text-[#FFE5E5]">Bhopal</span>
             </h1>
-            <p className="mx-auto mt-4 max-w-2xl text-sm text-[#FFF8F1]/90 sm:text-base lg:text-lg">
+            <p className="mx-auto mt-4 max-w-2xl text-sm text-[#FFF8F8]/90 sm:text-base lg:text-lg">
               Discover verified apartments, duplexes, villas, and residential
               plots across Bhopal&apos;s premier neighborhoods.
             </p>
@@ -91,7 +91,7 @@ export default function HomePage() {
       </section>
 
       {/* Trust & Value Bar */}
-      <section className="border-b border-[#EBDDD1] bg-white">
+      <section className="border-b border-[#E5E7EB] bg-white">
         <div className="mx-auto grid max-w-7xl grid-cols-2 gap-4 px-4 py-6 sm:grid-cols-3 sm:px-6 lg:grid-cols-5 lg:px-8">
           {TRUST_HIGHLIGHTS.map((item, idx) => {
             const Icon = item.icon;
@@ -104,10 +104,10 @@ export default function HomePage() {
                     : ""
                 }`}
               >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#FFF8F1] text-[#633F28] ring-1 ring-[#EBDDD1]">
-                  <Icon className="h-4 w-4 text-[#F2994A]" />
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#FFF8F8] text-[#E02424] ring-1 ring-[#E5E7EB]">
+                  <Icon className="h-4 w-4 text-[#0F766E]" />
                 </span>
-                <span className="text-xs font-semibold text-[#1E1B18] sm:text-sm">
+                <span className="text-xs font-semibold text-[#1E1E1E] sm:text-sm">
                   {item.label}
                 </span>
               </div>
@@ -120,16 +120,16 @@ export default function HomePage() {
       <section className="mx-auto max-w-7xl px-4 pt-12 sm:px-6 sm:pt-16 lg:px-8">
         <div className="flex items-end justify-between gap-4">
           <div>
-            <h2 className="text-2xl font-bold tracking-tight text-[#1E1B18] sm:text-3xl">
+            <h2 className="text-2xl font-bold tracking-tight text-[#1E1E1E] sm:text-3xl">
               Explore by Category
             </h2>
-            <p className="mt-1 text-sm text-[#7A6A5D]">
+            <p className="mt-1 text-sm text-[#6B7280]">
               Browse properties tailored to your lifestyle in Bhopal.
             </p>
           </div>
           <Link
             href="/properties"
-            className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-sm font-semibold text-[#4A3020] transition hover:text-[#F2994A]"
+            className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-sm font-semibold text-[#FF2D2D] transition hover:text-[#0F766E]"
           >
             View all <ArrowRight className="h-4 w-4" />
           </Link>
@@ -142,12 +142,12 @@ export default function HomePage() {
               <Link
                 key={cat.label}
                 href={cat.href}
-                className="group flex items-center gap-3 rounded-2xl border border-[#EBDDD1] bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-[#F2994A] hover:shadow-md"
+                className="group flex items-center gap-3 rounded-2xl border border-[#E5E7EB] bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-[#0F766E] hover:shadow-md"
               >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FFF8F1] text-[#4A3020] transition group-hover:bg-[#4A3020] group-hover:text-[#FFC978]">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FFF8F8] text-[#FF2D2D] transition group-hover:bg-[#FF2D2D] group-hover:text-[#FFE5E5]">
                   <Icon className="h-5 w-5" />
                 </span>
-                <span className="text-sm font-semibold text-[#1E1B18]">
+                <span className="text-sm font-semibold text-[#1E1E1E]">
                   {cat.label}
                 </span>
               </Link>
@@ -160,16 +160,16 @@ export default function HomePage() {
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
         <div className="flex items-end justify-between gap-4">
           <div>
-            <h2 className="text-2xl font-bold tracking-tight text-[#1E1B18] sm:text-3xl">
+            <h2 className="text-2xl font-bold tracking-tight text-[#1E1E1E] sm:text-3xl">
               Featured Properties
             </h2>
-            <p className="mt-1 text-sm text-[#7A6A5D]">
+            <p className="mt-1 text-sm text-[#6B7280]">
               Handpicked residences with verified documentation and prime locations.
             </p>
           </div>
           <Link
             href="/properties"
-            className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-sm font-semibold text-[#4A3020] transition hover:text-[#F2994A]"
+            className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-sm font-semibold text-[#FF2D2D] transition hover:text-[#0F766E]"
           >
             View all <ArrowRight className="h-4 w-4" />
           </Link>
@@ -183,20 +183,20 @@ export default function HomePage() {
       </section>
 
       {/* Popular Locations in Bhopal */}
-      <section className="border-y border-[#EBDDD1] bg-white py-12 sm:py-16">
+      <section className="border-y border-[#E5E7EB] bg-white py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex items-end justify-between gap-4">
             <div>
-              <h2 className="text-2xl font-bold tracking-tight text-[#1E1B18] sm:text-3xl">
+              <h2 className="text-2xl font-bold tracking-tight text-[#1E1E1E] sm:text-3xl">
                 Popular Locations in Bhopal
               </h2>
-              <p className="mt-1 text-sm text-[#7A6A5D]">
+              <p className="mt-1 text-sm text-[#6B7280]">
                 Explore properties in Bhopal&apos;s most sought-after neighborhoods.
               </p>
             </div>
             <Link
               href="/properties"
-              className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-sm font-semibold text-[#4A3020] transition hover:text-[#F2994A]"
+              className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-sm font-semibold text-[#FF2D2D] transition hover:text-[#0F766E]"
             >
               View all <ArrowRight className="h-4 w-4" />
             </Link>
@@ -207,15 +207,15 @@ export default function HomePage() {
               <Link
                 key={loc.name}
                 href={`/properties?q=${encodeURIComponent(loc.name)}`}
-                className="group rounded-2xl border border-[#EBDDD1] bg-[#FFF8F1] p-4 transition hover:-translate-y-0.5 hover:border-[#F2994A] hover:shadow-md"
+                className="group rounded-2xl border border-[#E5E7EB] bg-[#FFF8F8] p-4 transition hover:-translate-y-0.5 hover:border-[#0F766E] hover:shadow-md"
               >
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-white text-[#F2994A] ring-1 ring-[#EBDDD1]">
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-white text-[#0F766E] ring-1 ring-[#E5E7EB]">
                   <MapPin className="h-4 w-4" />
                 </span>
-                <p className="mt-3 text-sm font-bold text-[#1E1B18] group-hover:text-[#4A3020]">
+                <p className="mt-3 text-sm font-bold text-[#1E1E1E] group-hover:text-[#FF2D2D]">
                   {loc.name}
                 </p>
-                <p className="mt-0.5 text-xs text-[#7A6A5D]">{loc.tag}</p>
+                <p className="mt-0.5 text-xs text-[#6B7280]">{loc.tag}</p>
               </Link>
             ))}
           </div>
@@ -226,16 +226,16 @@ export default function HomePage() {
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
         <div className="flex items-end justify-between gap-4">
           <div>
-            <h2 className="text-2xl font-bold tracking-tight text-[#1E1B18] sm:text-3xl">
+            <h2 className="text-2xl font-bold tracking-tight text-[#1E1E1E] sm:text-3xl">
               Recently Added Properties
             </h2>
-            <p className="mt-1 text-sm text-[#7A6A5D]">
+            <p className="mt-1 text-sm text-[#6B7280]">
               Freshly listed homes and investments in Bhopal.
             </p>
           </div>
           <Link
             href="/properties"
-            className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-sm font-semibold text-[#4A3020] transition hover:text-[#F2994A]"
+            className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-sm font-semibold text-[#FF2D2D] transition hover:text-[#0F766E]"
           >
             View all <ArrowRight className="h-4 w-4" />
           </Link>
@@ -252,16 +252,16 @@ export default function HomePage() {
       <section className="mx-auto max-w-7xl px-4 pb-12 sm:px-6 sm:pb-16 lg:px-8">
         <div className="flex items-end justify-between gap-4">
           <div>
-            <h2 className="text-2xl font-bold tracking-tight text-[#1E1B18] sm:text-3xl">
+            <h2 className="text-2xl font-bold tracking-tight text-[#1E1E1E] sm:text-3xl">
               Recommended for You
             </h2>
-            <p className="mt-1 text-sm text-[#7A6A5D]">
+            <p className="mt-1 text-sm text-[#6B7280]">
               Curated properties matching high-demand preferences.
             </p>
           </div>
           <Link
             href="/properties"
-            className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-sm font-semibold text-[#4A3020] transition hover:text-[#F2994A]"
+            className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-sm font-semibold text-[#FF2D2D] transition hover:text-[#0F766E]"
           >
             View all <ArrowRight className="h-4 w-4" />
           </Link>
@@ -276,22 +276,22 @@ export default function HomePage() {
 
       {/* Promotional Seller CTA Banner */}
       <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-gradient-to-r from-[#4A3020] to-[#633F28] p-8 text-white shadow-lg sm:flex-row sm:items-center sm:p-10">
+        <div className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-gradient-to-r from-[#FF2D2D] to-[#E02424] p-8 text-white shadow-lg sm:flex-row sm:items-center sm:p-10">
           <div>
-            <span className="text-xs font-semibold uppercase tracking-widest text-[#FFC978]">
+            <span className="text-xs font-semibold uppercase tracking-widest text-[#FFE5E5]">
               For Owners, Builders &amp; Agents
             </span>
             <h2 className="mt-2 text-2xl font-bold sm:text-3xl">
               Own a Property in Bhopal? List It Today.
             </h2>
-            <p className="mt-1.5 max-w-xl text-sm text-[#FFF8F1]/85">
+            <p className="mt-1.5 max-w-xl text-sm text-[#FFF8F8]/85">
               Reach verified buyers across Bhopal with transparent valuation,
               site visit coordination, and end-to-end transaction support.
             </p>
           </div>
           <Link
             href="/post-property"
-            className="shrink-0 rounded-xl bg-[#FFC978] px-6 py-3 text-sm font-bold text-[#4A3020] shadow-sm transition hover:bg-[#F2994A] hover:text-white"
+            className="shrink-0 rounded-xl bg-[#FFE5E5] px-6 py-3 text-sm font-bold text-[#FF2D2D] shadow-sm transition hover:bg-[#0F766E] hover:text-white"
           >
             Post Property Free
           </Link>

@@ -25,9 +25,9 @@ export function Providers({ children }: { children: React.ReactNode }) {
         richColors
         toastOptions={{
           style: {
-            background: "#FFF8F1",
-            border: "1px solid #EBDDD1",
-            color: "#1E1B18",
+            background: "#FFF8F8",
+            border: "1px solid #E5E7EB",
+            color: "#1E1E1E",
           },
         }}
       />

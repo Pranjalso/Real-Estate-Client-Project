@@ -11,7 +11,7 @@ export function PropertyCard({ property }: PropertyCardProps) {
   return (
     <Link
       href={`/properties/${property.id}`}
-      className="group block overflow-hidden rounded-2xl border border-[#EBDDD1] bg-white shadow-sm transition hover:-translate-y-0.5 hover:border-[#F2994A] hover:shadow-md"
+      className="group block overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white shadow-sm transition hover:-translate-y-0.5 hover:border-[#0F766E] hover:shadow-md"
     >
       <div className="relative h-56 w-full overflow-hidden bg-slate-100">
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -20,14 +20,14 @@ export function PropertyCard({ property }: PropertyCardProps) {
           alt={property.title}
           className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
         />
-        <span className="absolute left-3 top-3 rounded-full bg-[#4A3020]/90 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-[#FFC978]">
+        <span className="absolute left-3 top-3 rounded-full bg-[#FF2D2D]/90 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-[#FFE5E5]">
           For {property.listingType}
         </span>
       </div>
 
       <div className="p-5">
         <div className="flex items-baseline justify-between gap-2">
-          <p className="text-xl font-bold text-[#4A3020]">
+          <p className="text-xl font-bold text-[#FF2D2D]">
             {formatPrice(property.price, property.listingType)}
           </p>
           <span className="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium capitalize text-slate-600">

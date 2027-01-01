@@ -233,7 +233,7 @@ export function SmartSearchBar() {
     <div ref={containerRef} className="mx-auto w-full max-w-6xl">
       <form
         onSubmit={handleSearch}
-        className="relative flex flex-col gap-2 rounded-2xl border border-[#EBDDD1] bg-white/95 p-2 shadow-2xl backdrop-blur-md lg:flex-row lg:items-center lg:gap-0 lg:p-2"
+        className="relative flex flex-col gap-2 rounded-2xl border border-[#E5E7EB] bg-white/95 p-2 shadow-2xl backdrop-blur-md lg:flex-row lg:items-center lg:gap-0 lg:p-2"
       >
         {/* 1. Purpose */}
         <div className="relative lg:w-44">
@@ -242,17 +242,17 @@ export function SmartSearchBar() {
             onClick={() =>
               setOpenDropdown(openDropdown === "purpose" ? null : "purpose")
             }
-            className="flex w-full items-center justify-between gap-2 rounded-xl px-3.5 py-3 text-left text-sm font-semibold text-[#1E1B18] transition hover:bg-[#FFF8F1]"
+            className="flex w-full items-center justify-between gap-2 rounded-xl px-3.5 py-3 text-left text-sm font-semibold text-[#1E1E1E] transition hover:bg-[#FFF8F8]"
           >
             <span className="flex items-center gap-2 truncate">
-              <Tag className="h-4 w-4 shrink-0 text-[#F2994A]" />
+              <Tag className="h-4 w-4 shrink-0 text-[#0F766E]" />
               <span className="truncate">{purpose}</span>
             </span>
-            <ChevronDown className="h-4 w-4 shrink-0 text-[#7A6A5D]" />
+            <ChevronDown className="h-4 w-4 shrink-0 text-[#6B7280]" />
           </button>
 
           {openDropdown === "purpose" && (
-            <div className="absolute left-0 top-full z-30 mt-2 w-56 rounded-2xl border border-[#EBDDD1] bg-white p-1.5 shadow-xl">
+            <div className="absolute left-0 top-full z-30 mt-2 w-56 rounded-2xl border border-[#E5E7EB] bg-white p-1.5 shadow-xl">
               {PURPOSE_OPTIONS.map((opt) => (
                 <button
                   key={opt.value}
@@ -260,8 +260,8 @@ export function SmartSearchBar() {
                   onClick={() => handlePurposeChange(opt.value)}
                   className={`flex w-full items-center rounded-xl px-3 py-2 text-left text-sm font-medium transition ${
                     purpose === opt.value
-                      ? "bg-[#4A3020] text-white"
-                      : "text-[#1E1B18] hover:bg-[#FFF8F1]"
+                      ? "bg-[#FF2D2D] text-white"
+                      : "text-[#1E1E1E] hover:bg-[#FFF8F8]"
                   }`}
                 >
                   {opt.label}
@@ -271,7 +271,7 @@ export function SmartSearchBar() {
           )}
         </div>
 
-        <div className="hidden h-8 w-px bg-[#EBDDD1] lg:block" />
+        <div className="hidden h-8 w-px bg-[#E5E7EB] lg:block" />
 
         {/* 2. Property Type */}
         <div className="relative lg:w-48">
@@ -280,19 +280,19 @@ export function SmartSearchBar() {
             onClick={() =>
               setOpenDropdown(openDropdown === "type" ? null : "type")
             }
-            className="flex w-full items-center justify-between gap-2 rounded-xl px-3.5 py-3 text-left text-sm font-medium text-[#1E1B18] transition hover:bg-[#FFF8F1]"
+            className="flex w-full items-center justify-between gap-2 rounded-xl px-3.5 py-3 text-left text-sm font-medium text-[#1E1E1E] transition hover:bg-[#FFF8F8]"
           >
             <span className="flex items-center gap-2 truncate">
-              <Home className="h-4 w-4 shrink-0 text-[#F2994A]" />
+              <Home className="h-4 w-4 shrink-0 text-[#0F766E]" />
               <span className="truncate">
                 {propertyType || "Property Type"}
               </span>
             </span>
-            <ChevronDown className="h-4 w-4 shrink-0 text-[#7A6A5D]" />
+            <ChevronDown className="h-4 w-4 shrink-0 text-[#6B7280]" />
           </button>
 
           {openDropdown === "type" && (
-            <div className="absolute left-0 top-full z-30 mt-2 max-h-64 w-60 overflow-y-auto rounded-2xl border border-[#EBDDD1] bg-white p-1.5 shadow-xl">
+            <div className="absolute left-0 top-full z-30 mt-2 max-h-64 w-60 overflow-y-auto rounded-2xl border border-[#E5E7EB] bg-white p-1.5 shadow-xl">
               {availableTypes.map((typeOption) => (
                 <button
                   key={typeOption}
@@ -300,8 +300,8 @@ export function SmartSearchBar() {
                   onClick={() => handleTypeChange(typeOption)}
                   className={`flex w-full items-center rounded-xl px-3 py-2 text-left text-sm font-medium transition ${
                     propertyType === typeOption
-                      ? "bg-[#4A3020] text-white"
-                      : "text-[#1E1B18] hover:bg-[#FFF8F1]"
+                      ? "bg-[#FF2D2D] text-white"
+                      : "text-[#1E1E1E] hover:bg-[#FFF8F8]"
                   }`}
                 >
                   {typeOption}
@@ -311,12 +311,12 @@ export function SmartSearchBar() {
           )}
         </div>
 
-        <div className="hidden h-8 w-px bg-[#EBDDD1] lg:block" />
+        <div className="hidden h-8 w-px bg-[#E5E7EB] lg:block" />
 
         {/* 3. Location Search (Widest Central Field) */}
         <div className="relative flex-1">
-          <div className="flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 transition focus-within:bg-[#FFF8F1]">
-            <MapPin className="h-4 w-4 shrink-0 text-[#F2994A]" />
+          <div className="flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 transition focus-within:bg-[#FFF8F8]">
+            <MapPin className="h-4 w-4 shrink-0 text-[#0F766E]" />
             <input
               type="text"
               value={locationQuery}
@@ -326,13 +326,13 @@ export function SmartSearchBar() {
                 setOpenDropdown("location");
               }}
               placeholder="Search locality or project in Bhopal..."
-              className="w-full bg-transparent text-sm text-[#1E1B18] outline-none placeholder:text-[#7A6A5D]"
+              className="w-full bg-transparent text-sm text-[#1E1E1E] outline-none placeholder:text-[#6B7280]"
             />
           </div>
 
           {openDropdown === "location" && (
-            <div className="absolute left-0 top-full z-30 mt-2 max-h-64 w-full overflow-y-auto rounded-2xl border border-[#EBDDD1] bg-white p-2 shadow-xl">
-              <p className="px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#7A6A5D]">
+            <div className="absolute left-0 top-full z-30 mt-2 max-h-64 w-full overflow-y-auto rounded-2xl border border-[#E5E7EB] bg-white p-2 shadow-xl">
+              <p className="px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#6B7280]">
                 Popular Bhopal Locations
               </p>
               {filteredLocations.length > 0 ? (
@@ -344,14 +344,14 @@ export function SmartSearchBar() {
                       setLocationQuery(loc);
                       setOpenDropdown(null);
                     }}
-                    className="flex w-full items-center gap-2 rounded-xl px-2.5 py-2 text-left text-sm text-[#1E1B18] transition hover:bg-[#FFF8F1]"
+                    className="flex w-full items-center gap-2 rounded-xl px-2.5 py-2 text-left text-sm text-[#1E1E1E] transition hover:bg-[#FFF8F8]"
                   >
-                    <MapPin className="h-3.5 w-3.5 text-[#F2994A]" />
+                    <MapPin className="h-3.5 w-3.5 text-[#0F766E]" />
                     {loc}
                   </button>
                 ))
               ) : (
-                <p className="px-2.5 py-2 text-xs text-[#7A6A5D]">
+                <p className="px-2.5 py-2 text-xs text-[#6B7280]">
                   Press Search to find &ldquo;{locationQuery}&rdquo; in Bhopal
                 </p>
               )}
@@ -359,7 +359,7 @@ export function SmartSearchBar() {
           )}
         </div>
 
-        <div className="hidden h-8 w-px bg-[#EBDDD1] lg:block" />
+        <div className="hidden h-8 w-px bg-[#E5E7EB] lg:block" />
 
         {/* 4. Property Area */}
         <div className="relative lg:w-48">
@@ -368,18 +368,18 @@ export function SmartSearchBar() {
             onClick={() =>
               setOpenDropdown(openDropdown === "area" ? null : "area")
             }
-            className="flex w-full items-center justify-between gap-2 rounded-xl px-3.5 py-3 text-left text-sm font-medium text-[#1E1B18] transition hover:bg-[#FFF8F1]"
+            className="flex w-full items-center justify-between gap-2 rounded-xl px-3.5 py-3 text-left text-sm font-medium text-[#1E1E1E] transition hover:bg-[#FFF8F8]"
           >
             <span className="flex items-center gap-2 truncate">
-              <Ruler className="h-4 w-4 shrink-0 text-[#F2994A]" />
+              <Ruler className="h-4 w-4 shrink-0 text-[#0F766E]" />
               <span className="truncate">{areaSummary}</span>
             </span>
-            <ChevronDown className="h-4 w-4 shrink-0 text-[#7A6A5D]" />
+            <ChevronDown className="h-4 w-4 shrink-0 text-[#6B7280]" />
           </button>
 
           {openDropdown === "area" && (
-            <div className="absolute right-0 top-full z-30 mt-2 w-72 rounded-2xl border border-[#EBDDD1] bg-white p-4 shadow-xl">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#7A6A5D]">
+            <div className="absolute right-0 top-full z-30 mt-2 w-72 rounded-2xl border border-[#E5E7EB] bg-white p-4 shadow-xl">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#6B7280]">
                 Select Area Unit
               </p>
               <div className="mt-2 flex flex-wrap gap-1.5">
@@ -390,8 +390,8 @@ export function SmartSearchBar() {
                     onClick={() => setAreaUnit(unit)}
                     className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
                       areaUnit === unit
-                        ? "bg-[#4A3020] text-white"
-                        : "bg-[#FFF8F1] text-[#1E1B18] hover:bg-[#F7EBDD]"
+                        ? "bg-[#FF2D2D] text-white"
+                        : "bg-[#FFF8F8] text-[#1E1E1E] hover:bg-[#FFEFF0]"
                     }`}
                   >
                     {unit}
@@ -405,7 +405,7 @@ export function SmartSearchBar() {
                   value={minArea}
                   onChange={(e) => setMinArea(e.target.value)}
                   placeholder="Min"
-                  className="w-full rounded-xl border border-[#EBDDD1] px-3 py-2 text-xs text-[#1E1B18] outline-none focus:border-[#F2994A]"
+                  className="w-full rounded-xl border border-[#E5E7EB] px-3 py-2 text-xs text-[#1E1E1E] outline-none focus:border-[#0F766E]"
                 />
                 <input
                   type="number"
@@ -413,7 +413,7 @@ export function SmartSearchBar() {
                   value={maxArea}
                   onChange={(e) => setMaxArea(e.target.value)}
                   placeholder="Max"
-                  className="w-full rounded-xl border border-[#EBDDD1] px-3 py-2 text-xs text-[#1E1B18] outline-none focus:border-[#F2994A]"
+                  className="w-full rounded-xl border border-[#E5E7EB] px-3 py-2 text-xs text-[#1E1E1E] outline-none focus:border-[#0F766E]"
                 />
               </div>
             </div>
@@ -423,9 +423,9 @@ export function SmartSearchBar() {
         {/* 5. Search Button */}
         <button
           type="submit"
-          className="flex items-center justify-center gap-2 rounded-xl bg-[#4A3020] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#633F28] lg:ml-1"
+          className="flex items-center justify-center gap-2 rounded-xl bg-[#FF2D2D] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#E02424] lg:ml-1"
         >
-          <Search className="h-4 w-4 text-[#FFC978]" />
+          <Search className="h-4 w-4 text-[#FFE5E5]" />
           <span>Search</span>
         </button>
       </form>
@@ -435,9 +435,9 @@ export function SmartSearchBar() {
         <button
           type="button"
           onClick={() => setShowMoreFilters((prev) => !prev)}
-          className="inline-flex items-center gap-1.5 rounded-full border border-[#FFC978]/40 bg-[#4A3020]/75 px-4 py-1.5 text-xs font-semibold text-[#FFF8F1] backdrop-blur-sm transition hover:bg-[#4A3020]"
+          className="inline-flex items-center gap-1.5 rounded-full border border-[#FFE5E5]/40 bg-[#FF2D2D]/75 px-4 py-1.5 text-xs font-semibold text-[#FFF8F8] backdrop-blur-sm transition hover:bg-[#FF2D2D]"
         >
-          <SlidersHorizontal className="h-3.5 w-3.5 text-[#FFC978]" />
+          <SlidersHorizontal className="h-3.5 w-3.5 text-[#FFE5E5]" />
           More Filters
           <ChevronDown
             className={`h-3.5 w-3.5 transition-transform ${
@@ -447,15 +447,15 @@ export function SmartSearchBar() {
         </button>
 
         {showMoreFilters && (
-          <div className="mt-3 grid w-full gap-3 rounded-2xl border border-[#EBDDD1] bg-white/95 p-4 text-left shadow-xl backdrop-blur-md sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-3 grid w-full gap-3 rounded-2xl border border-[#E5E7EB] bg-white/95 p-4 text-left shadow-xl backdrop-blur-md sm:grid-cols-2 lg:grid-cols-4">
             <div>
-              <label className="text-xs font-semibold text-[#7A6A5D]">
+              <label className="text-xs font-semibold text-[#6B7280]">
                 {purpose === "Rent" ? "Monthly Rent Budget" : "Budget Range"}
               </label>
               <select
                 value={budget}
                 onChange={(e) => setBudget(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-[#EBDDD1] bg-[#FFF8F1] px-3 py-2 text-sm text-[#1E1B18] outline-none"
+                className="mt-1 w-full rounded-xl border border-[#E5E7EB] bg-[#FFF8F8] px-3 py-2 text-sm text-[#1E1E1E] outline-none"
               >
                 <option value="">Any Budget</option>
                 <option value="0-50L">Up to ₹50 L</option>
@@ -466,13 +466,13 @@ export function SmartSearchBar() {
 
             {showBhk && (
               <div>
-                <label className="text-xs font-semibold text-[#7A6A5D]">
+                <label className="text-xs font-semibold text-[#6B7280]">
                   BHK
                 </label>
                 <select
                   value={bhk}
                   onChange={(e) => setBhk(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-[#EBDDD1] bg-[#FFF8F1] px-3 py-2 text-sm text-[#1E1B18] outline-none"
+                  className="mt-1 w-full rounded-xl border border-[#E5E7EB] bg-[#FFF8F8] px-3 py-2 text-sm text-[#1E1E1E] outline-none"
                 >
                   <option value="">Any BHK</option>
                   <option value="1">1 BHK</option>
@@ -486,13 +486,13 @@ export function SmartSearchBar() {
 
             {showFurnishing && (
               <div>
-                <label className="text-xs font-semibold text-[#7A6A5D]">
+                <label className="text-xs font-semibold text-[#6B7280]">
                   Furnishing
                 </label>
                 <select
                   value={furnishing}
                   onChange={(e) => setFurnishing(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-[#EBDDD1] bg-[#FFF8F1] px-3 py-2 text-sm text-[#1E1B18] outline-none"
+                  className="mt-1 w-full rounded-xl border border-[#E5E7EB] bg-[#FFF8F8] px-3 py-2 text-sm text-[#1E1E1E] outline-none"
                 >
                   <option value="">Any Furnishing</option>
                   <option value="Furnished">Furnished</option>
@@ -504,13 +504,13 @@ export function SmartSearchBar() {
 
             {showConstructionStatus && (
               <div>
-                <label className="text-xs font-semibold text-[#7A6A5D]">
+                <label className="text-xs font-semibold text-[#6B7280]">
                   Construction Status
                 </label>
                 <select
                   value={constructionStatus}
                   onChange={(e) => setConstructionStatus(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-[#EBDDD1] bg-[#FFF8F1] px-3 py-2 text-sm text-[#1E1B18] outline-none"
+                  className="mt-1 w-full rounded-xl border border-[#E5E7EB] bg-[#FFF8F8] px-3 py-2 text-sm text-[#1E1E1E] outline-none"
                 >
                   <option value="">Any Status</option>
                   <option value="Ready to Move">Ready to Move</option>
@@ -521,13 +521,13 @@ export function SmartSearchBar() {
 
             {purpose === "New Projects" && (
               <div>
-                <label className="text-xs font-semibold text-[#7A6A5D]">
+                <label className="text-xs font-semibold text-[#6B7280]">
                   Project Status
                 </label>
                 <select
                   value={projectStatus}
                   onChange={(e) => setProjectStatus(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-[#EBDDD1] bg-[#FFF8F1] px-3 py-2 text-sm text-[#1E1B18] outline-none"
+                  className="mt-1 w-full rounded-xl border border-[#E5E7EB] bg-[#FFF8F8] px-3 py-2 text-sm text-[#1E1E1E] outline-none"
                 >
                   <option value="">Any Project Status</option>
                   <option value="New Launch">New Launch</option>
@@ -538,13 +538,13 @@ export function SmartSearchBar() {
             )}
 
             <div>
-              <label className="text-xs font-semibold text-[#7A6A5D]">
+              <label className="text-xs font-semibold text-[#6B7280]">
                 Posted By
               </label>
               <select
                 value={postedBy}
                 onChange={(e) => setPostedBy(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-[#EBDDD1] bg-[#FFF8F1] px-3 py-2 text-sm text-[#1E1B18] outline-none"
+                className="mt-1 w-full rounded-xl border border-[#E5E7EB] bg-[#FFF8F8] px-3 py-2 text-sm text-[#1E1E1E] outline-none"
               >
                 <option value="">Anyone</option>
                 <option value="Owner">Owner</option>
@@ -554,13 +554,13 @@ export function SmartSearchBar() {
             </div>
 
             <div>
-              <label className="text-xs font-semibold text-[#7A6A5D]">
+              <label className="text-xs font-semibold text-[#6B7280]">
                 Verification Status
               </label>
               <select
                 value={verificationStatus}
                 onChange={(e) => setVerificationStatus(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-[#EBDDD1] bg-[#FFF8F1] px-3 py-2 text-sm text-[#1E1B18] outline-none"
+                className="mt-1 w-full rounded-xl border border-[#E5E7EB] bg-[#FFF8F8] px-3 py-2 text-sm text-[#1E1E1E] outline-none"
               >
                 <option value="">All</option>
                 <option value="Verified">Verified</option>
@@ -569,13 +569,13 @@ export function SmartSearchBar() {
             </div>
 
             <div>
-              <label className="text-xs font-semibold text-[#7A6A5D]">
+              <label className="text-xs font-semibold text-[#6B7280]">
                 Facing
               </label>
               <select
                 value={facing}
                 onChange={(e) => setFacing(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-[#EBDDD1] bg-[#FFF8F1] px-3 py-2 text-sm text-[#1E1B18] outline-none"
+                className="mt-1 w-full rounded-xl border border-[#E5E7EB] bg-[#FFF8F8] px-3 py-2 text-sm text-[#1E1E1E] outline-none"
               >
                 <option value="">Any Facing</option>
                 <option value="East">East</option>

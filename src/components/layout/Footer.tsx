@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Building2, Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 
 const EXPLORE_LINKS = [
   { label: "Buy Property", href: "/properties?purpose=buy" },
@@ -28,28 +28,23 @@ const COMPANY_LINKS = [
 
 export function Footer() {
   return (
-    <footer className="bg-[#4A3020] text-[#FFF8F1]">
+    <footer className="bg-[#FF2D2D] text-[#FFF8F8]">
       {/* Warm Sunset Top Accent */}
-      <div className="h-1 w-full bg-gradient-to-r from-[#F2994A] via-[#FFC978] to-[#F2994A]" />
+      <div className="h-1 w-full bg-gradient-to-r from-[#0F766E] via-[#FFE5E5] to-[#0F766E]" />
 
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
         <div className="grid grid-cols-2 gap-8 lg:grid-cols-4 lg:gap-10">
           {/* Brand (Full width on mobile) */}
           <div className="col-span-2 lg:col-span-1">
             <Link href="/" className="inline-flex items-center gap-2.5">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FFC978] text-[#4A3020] shadow-sm">
-                <Building2 className="h-5 w-5" />
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FF2D2D] text-base font-black tracking-tighter text-white shadow-sm">
+                2x
               </span>
-              <div className="flex flex-col leading-none">
-                <span className="text-lg font-bold tracking-tight text-white">
-                  2x property
-                </span>
-                <span className="text-[10px] font-medium uppercase tracking-widest text-[#FFC978]">
-                  Bhopal&apos;s PropTech
-                </span>
-              </div>
+              <span className="text-lg font-extrabold tracking-tight text-white">
+                2XPROPERTIES
+              </span>
             </Link>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#FFF8F1]/80">
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#FFF8F8]/80">
               Bhopal&apos;s trusted real estate platform for verified
               apartments, duplexes, villas, plots, and commercial properties.
             </p>
@@ -57,15 +52,15 @@ export function Footer() {
 
           {/* Explore */}
           <div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#FFC978]">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[#FFE5E5]">
               Explore
             </h3>
-            <ul className="mt-3.5 space-y-2.5 text-sm text-[#FFF8F1]/85">
+            <ul className="mt-3.5 space-y-2.5 text-sm text-[#FFF8F8]/85">
               {EXPLORE_LINKS.map((item) => (
                 <li key={item.label}>
                   <Link
                     href={item.href}
-                    className="transition hover:text-[#FFC978]"
+                    className="transition hover:text-[#FFE5E5]"
                   >
                     {item.label}
                   </Link>
@@ -76,15 +71,15 @@ export function Footer() {
 
           {/* Popular Bhopal Locations */}
           <div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#FFC978]">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[#FFE5E5]">
               Popular Locations
             </h3>
-            <ul className="mt-3.5 space-y-2.5 text-sm text-[#FFF8F1]/85">
+            <ul className="mt-3.5 space-y-2.5 text-sm text-[#FFF8F8]/85">
               {POPULAR_LOCATIONS.map((loc) => (
                 <li key={loc}>
                   <Link
                     href={`/properties?q=${encodeURIComponent(loc)}`}
-                    className="transition hover:text-[#FFC978]"
+                    className="transition hover:text-[#FFE5E5]"
                   >
                     {loc}
                   </Link>
@@ -95,15 +90,15 @@ export function Footer() {
 
           {/* Company & Contact (Full width on mobile) */}
           <div className="col-span-2 lg:col-span-1">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#FFC978]">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[#FFE5E5]">
               Company &amp; Support
             </h3>
-            <ul className="mt-3.5 grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm text-[#FFF8F1]/85 lg:grid-cols-1">
+            <ul className="mt-3.5 grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm text-[#FFF8F8]/85 lg:grid-cols-1">
               {COMPANY_LINKS.map((item) => (
                 <li key={item.label}>
                   <Link
                     href={item.href}
-                    className="transition hover:text-[#FFC978]"
+                    className="transition hover:text-[#FFE5E5]"
                   >
                     {item.label}
                   </Link>
@@ -111,31 +106,31 @@ export function Footer() {
               ))}
             </ul>
 
-            <div className="mt-5 space-y-2 rounded-2xl bg-[#633F28]/45 p-3.5 text-xs text-[#FFF8F1]/90">
+            <div className="mt-5 space-y-2 rounded-2xl bg-[#E02424]/45 p-3.5 text-xs text-[#FFF8F8]/90">
               <p className="flex items-center gap-2">
-                <MapPin className="h-3.5 w-3.5 shrink-0 text-[#FFC978]" />
+                <MapPin className="h-3.5 w-3.5 shrink-0 text-[#FFE5E5]" />
                 MP Nagar Zone II, Bhopal, M.P.
               </p>
               <a
                 href="tel:+919876543210"
-                className="flex items-center gap-2 transition hover:text-[#FFC978]"
+                className="flex items-center gap-2 transition hover:text-[#FFE5E5]"
               >
-                <Phone className="h-3.5 w-3.5 shrink-0 text-[#FFC978]" />
+                <Phone className="h-3.5 w-3.5 shrink-0 text-[#FFE5E5]" />
                 +91 98765 43210
               </a>
               <a
                 href="mailto:support@2xproperty.com"
-                className="flex items-center gap-2 transition hover:text-[#FFC978]"
+                className="flex items-center gap-2 transition hover:text-[#FFE5E5]"
               >
-                <Mail className="h-3.5 w-3.5 shrink-0 text-[#FFC978]" />
+                <Mail className="h-3.5 w-3.5 shrink-0 text-[#FFE5E5]" />
                 support@2xproperty.com
               </a>
             </div>
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col items-center justify-between gap-2 border-t border-[#633F28] pt-6 text-center text-xs text-[#FFF8F1]/70 sm:flex-row sm:text-left">
-          <p>© 2026 2x property. All rights reserved.</p>
+        <div className="mt-8 flex flex-col items-center justify-between gap-2 border-t border-[#E02424] pt-6 text-center text-xs text-[#FFF8F8]/70 sm:flex-row sm:text-left">
+          <p>© 2026 2XPROPERTIES. All rights reserved.</p>
           <p>Verified &amp; Transparent Real Estate</p>
         </div>
       </div>

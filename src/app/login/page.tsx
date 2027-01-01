@@ -75,7 +75,7 @@ export default function LoginPage() {
   };
 
   const onSignUpSubmit = (data: SignUpValues) => {
-    toast.success(`Account created for ${data.fullName}! Welcome to 2x property.`);
+    toast.success(`Account created for ${data.fullName}! Welcome to 2XPROPERTIES.`);
     router.push("/");
   };
 
@@ -92,19 +92,19 @@ export default function LoginPage() {
         initial={false}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.25 }}
-        className="w-full rounded-3xl border border-[#EBDDD1] bg-white p-6 shadow-sm sm:p-8"
+        className="w-full rounded-3xl border border-[#E5E7EB] bg-white p-6 shadow-sm sm:p-8"
       >
         <div className="text-center">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF8F1] px-3 py-1 text-xs font-semibold text-[#4A3020] ring-1 ring-[#EBDDD1]">
-            <ShieldCheck className="h-3.5 w-3.5 text-[#F2994A]" />
-            2x property Account
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF8F8] px-3 py-1 text-xs font-semibold text-[#FF2D2D] ring-1 ring-[#E5E7EB]">
+            <ShieldCheck className="h-3.5 w-3.5 text-[#0F766E]" />
+            2XPROPERTIES Account
           </span>
-          <h1 className="mt-3 text-2xl font-bold text-[#1E1B18]">
+          <h1 className="mt-3 text-2xl font-bold text-[#1E1E1E]">
             {mode === "login" && "Welcome Back"}
             {mode === "signup" && "Create Buyer Account"}
             {mode === "forgot" && "Reset Password"}
           </h1>
-          <p className="mt-1 text-sm text-[#7A6A5D]">
+          <p className="mt-1 text-sm text-[#6B7280]">
             {mode === "login" && "Sign in with your registered mobile number"}
             {mode === "signup" && "Verify your mobile number to get started"}
             {mode === "forgot" && "Verify OTP to set a new password"}
@@ -113,7 +113,7 @@ export default function LoginPage() {
 
         {/* Mode Switcher */}
         {mode !== "forgot" && (
-          <div className="mt-6 grid grid-cols-2 gap-1 rounded-xl bg-[#FFF8F1] p-1 ring-1 ring-[#EBDDD1]">
+          <div className="mt-6 grid grid-cols-2 gap-1 rounded-xl bg-[#FFF8F8] p-1 ring-1 ring-[#E5E7EB]">
             <button
               type="button"
               onClick={() => {
@@ -122,8 +122,8 @@ export default function LoginPage() {
               }}
               className={`rounded-lg py-2 text-sm font-semibold transition ${
                 mode === "login"
-                  ? "bg-[#4A3020] text-white shadow-sm"
-                  : "text-[#7A6A5D] hover:text-[#1E1B18]"
+                  ? "bg-[#FF2D2D] text-white shadow-sm"
+                  : "text-[#6B7280] hover:text-[#1E1E1E]"
               }`}
             >
               Login
@@ -136,8 +136,8 @@ export default function LoginPage() {
               }}
               className={`rounded-lg py-2 text-sm font-semibold transition ${
                 mode === "signup"
-                  ? "bg-[#4A3020] text-white shadow-sm"
-                  : "text-[#7A6A5D] hover:text-[#1E1B18]"
+                  ? "bg-[#FF2D2D] text-white shadow-sm"
+                  : "text-[#6B7280] hover:text-[#1E1E1E]"
               }`}
             >
               Sign Up
@@ -152,39 +152,39 @@ export default function LoginPage() {
             className="mt-6 space-y-4"
           >
             <div>
-              <label className="text-xs font-semibold text-[#7A6A5D]">
+              <label className="text-xs font-semibold text-[#6B7280]">
                 Registered Mobile Number
               </label>
-              <div className="mt-1 flex items-center gap-2 rounded-xl border border-[#EBDDD1] bg-[#FFF8F1] px-3 py-2.5">
-                <Phone className="h-4 w-4 text-[#F2994A]" />
+              <div className="mt-1 flex items-center gap-2 rounded-xl border border-[#E5E7EB] bg-[#FFF8F8] px-3 py-2.5">
+                <Phone className="h-4 w-4 text-[#0F766E]" />
                 <input
                   {...loginForm.register("mobile")}
                   placeholder="10-digit mobile number"
-                  className="w-full bg-transparent text-sm text-[#1E1B18] outline-none"
+                  className="w-full bg-transparent text-sm text-[#1E1E1E] outline-none"
                 />
               </div>
               {loginForm.formState.errors.mobile && (
-                <p className="mt-1 text-xs text-[#E06B5D]">
+                <p className="mt-1 text-xs text-[#B91C1C]">
                   {loginForm.formState.errors.mobile.message}
                 </p>
               )}
             </div>
 
             <div>
-              <label className="text-xs font-semibold text-[#7A6A5D]">
+              <label className="text-xs font-semibold text-[#6B7280]">
                 Password
               </label>
-              <div className="mt-1 flex items-center gap-2 rounded-xl border border-[#EBDDD1] bg-[#FFF8F1] px-3 py-2.5">
-                <Lock className="h-4 w-4 text-[#F2994A]" />
+              <div className="mt-1 flex items-center gap-2 rounded-xl border border-[#E5E7EB] bg-[#FFF8F8] px-3 py-2.5">
+                <Lock className="h-4 w-4 text-[#0F766E]" />
                 <input
                   type="password"
                   {...loginForm.register("password")}
                   placeholder="Enter password"
-                  className="w-full bg-transparent text-sm text-[#1E1B18] outline-none"
+                  className="w-full bg-transparent text-sm text-[#1E1E1E] outline-none"
                 />
               </div>
               {loginForm.formState.errors.password && (
-                <p className="mt-1 text-xs text-[#E06B5D]">
+                <p className="mt-1 text-xs text-[#B91C1C]">
                   {loginForm.formState.errors.password.message}
                 </p>
               )}
@@ -197,7 +197,7 @@ export default function LoginPage() {
                   setMode("forgot");
                   setOtpSent(false);
                 }}
-                className="text-xs font-semibold text-[#633F28] hover:text-[#F2994A]"
+                className="text-xs font-semibold text-[#E02424] hover:text-[#0F766E]"
               >
                 Forgot Password?
               </button>
@@ -205,7 +205,7 @@ export default function LoginPage() {
 
             <button
               type="submit"
-              className="w-full rounded-xl bg-[#4A3020] py-3 text-sm font-semibold text-white transition hover:bg-[#633F28]"
+              className="w-full rounded-xl bg-[#FF2D2D] py-3 text-sm font-semibold text-white transition hover:bg-[#E02424]"
             >
               Login
             </button>
@@ -219,25 +219,25 @@ export default function LoginPage() {
             className="mt-6 space-y-3.5"
           >
             <div>
-              <label className="text-xs font-semibold text-[#7A6A5D]">
+              <label className="text-xs font-semibold text-[#6B7280]">
                 Mobile Number
               </label>
               <div className="mt-1 flex gap-2">
                 <input
                   {...signUpForm.register("mobile")}
                   placeholder="10-digit mobile number"
-                  className="flex-1 rounded-xl border border-[#EBDDD1] bg-[#FFF8F1] px-3 py-2.5 text-sm text-[#1E1B18] outline-none"
+                  className="flex-1 rounded-xl border border-[#E5E7EB] bg-[#FFF8F8] px-3 py-2.5 text-sm text-[#1E1E1E] outline-none"
                 />
                 <button
                   type="button"
                   onClick={() => handleSendOtp(signUpForm.getValues("mobile"))}
-                  className="rounded-xl border border-[#EBDDD1] bg-[#FFF8F1] px-3 py-2 text-xs font-semibold text-[#4A3020] hover:bg-[#F7EBDD]"
+                  className="rounded-xl border border-[#E5E7EB] bg-[#FFF8F8] px-3 py-2 text-xs font-semibold text-[#FF2D2D] hover:bg-[#FFEFF0]"
                 >
                   {otpSent ? "Resend" : "Get OTP"}
                 </button>
               </div>
               {signUpForm.formState.errors.mobile && (
-                <p className="mt-1 text-xs text-[#E06B5D]">
+                <p className="mt-1 text-xs text-[#B91C1C]">
                   {signUpForm.formState.errors.mobile.message}
                 </p>
               )}
@@ -247,10 +247,10 @@ export default function LoginPage() {
               <input
                 {...signUpForm.register("otp")}
                 placeholder="Enter 6-Digit OTP"
-                className="w-full rounded-xl border border-[#EBDDD1] bg-[#FFF8F1] px-3 py-2.5 text-sm text-[#1E1B18] outline-none"
+                className="w-full rounded-xl border border-[#E5E7EB] bg-[#FFF8F8] px-3 py-2.5 text-sm text-[#1E1E1E] outline-none"
               />
               {signUpForm.formState.errors.otp && (
-                <p className="mt-1 text-xs text-[#E06B5D]">
+                <p className="mt-1 text-xs text-[#B91C1C]">
                   {signUpForm.formState.errors.otp.message}
                 </p>
               )}
@@ -260,10 +260,10 @@ export default function LoginPage() {
               <input
                 {...signUpForm.register("fullName")}
                 placeholder="Full Name"
-                className="w-full rounded-xl border border-[#EBDDD1] bg-[#FFF8F1] px-3 py-2.5 text-sm text-[#1E1B18] outline-none"
+                className="w-full rounded-xl border border-[#E5E7EB] bg-[#FFF8F8] px-3 py-2.5 text-sm text-[#1E1E1E] outline-none"
               />
               {signUpForm.formState.errors.fullName && (
-                <p className="mt-1 text-xs text-[#E06B5D]">
+                <p className="mt-1 text-xs text-[#B91C1C]">
                   {signUpForm.formState.errors.fullName.message}
                 </p>
               )}
@@ -274,10 +274,10 @@ export default function LoginPage() {
                 type="email"
                 {...signUpForm.register("email")}
                 placeholder="Email Address"
-                className="w-full rounded-xl border border-[#EBDDD1] bg-[#FFF8F1] px-3 py-2.5 text-sm text-[#1E1B18] outline-none"
+                className="w-full rounded-xl border border-[#E5E7EB] bg-[#FFF8F8] px-3 py-2.5 text-sm text-[#1E1E1E] outline-none"
               />
               {signUpForm.formState.errors.email && (
-                <p className="mt-1 text-xs text-[#E06B5D]">
+                <p className="mt-1 text-xs text-[#B91C1C]">
                   {signUpForm.formState.errors.email.message}
                 </p>
               )}
@@ -288,10 +288,10 @@ export default function LoginPage() {
                 type="password"
                 {...signUpForm.register("password")}
                 placeholder="Create Password"
-                className="w-full rounded-xl border border-[#EBDDD1] bg-[#FFF8F1] px-3 py-2.5 text-sm text-[#1E1B18] outline-none"
+                className="w-full rounded-xl border border-[#E5E7EB] bg-[#FFF8F8] px-3 py-2.5 text-sm text-[#1E1E1E] outline-none"
               />
               {signUpForm.formState.errors.password && (
-                <p className="mt-1 text-xs text-[#E06B5D]">
+                <p className="mt-1 text-xs text-[#B91C1C]">
                   {signUpForm.formState.errors.password.message}
                 </p>
               )}
@@ -299,9 +299,9 @@ export default function LoginPage() {
 
             <button
               type="submit"
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#4A3020] py-3 text-sm font-semibold text-white transition hover:bg-[#633F28]"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#FF2D2D] py-3 text-sm font-semibold text-white transition hover:bg-[#E02424]"
             >
-              <CheckCircle2 className="h-4 w-4 text-[#FFC978]" />
+              <CheckCircle2 className="h-4 w-4 text-[#FFE5E5]" />
               Create Account
             </button>
           </form>
@@ -316,7 +316,7 @@ export default function LoginPage() {
             <button
               type="button"
               onClick={() => setMode("login")}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[#633F28] hover:text-[#F2994A]"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[#E02424] hover:text-[#0F766E]"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Back to Login
@@ -326,18 +326,18 @@ export default function LoginPage() {
               <input
                 {...forgotForm.register("mobile")}
                 placeholder="Registered Mobile Number"
-                className="flex-1 rounded-xl border border-[#EBDDD1] bg-[#FFF8F1] px-3 py-2.5 text-sm text-[#1E1B18] outline-none"
+                className="flex-1 rounded-xl border border-[#E5E7EB] bg-[#FFF8F8] px-3 py-2.5 text-sm text-[#1E1E1E] outline-none"
               />
               <button
                 type="button"
                 onClick={() => handleSendOtp(forgotForm.getValues("mobile"))}
-                className="rounded-xl border border-[#EBDDD1] bg-[#FFF8F1] px-3 py-2 text-xs font-semibold text-[#4A3020] hover:bg-[#F7EBDD]"
+                className="rounded-xl border border-[#E5E7EB] bg-[#FFF8F8] px-3 py-2 text-xs font-semibold text-[#FF2D2D] hover:bg-[#FFEFF0]"
               >
                 {otpSent ? "Resend" : "Get OTP"}
               </button>
             </div>
             {forgotForm.formState.errors.mobile && (
-              <p className="text-xs text-[#E06B5D]">
+              <p className="text-xs text-[#B91C1C]">
                 {forgotForm.formState.errors.mobile.message}
               </p>
             )}
@@ -345,10 +345,10 @@ export default function LoginPage() {
             <input
               {...forgotForm.register("otp")}
               placeholder="Enter 6-Digit OTP"
-              className="w-full rounded-xl border border-[#EBDDD1] bg-[#FFF8F1] px-3 py-2.5 text-sm text-[#1E1B18] outline-none"
+              className="w-full rounded-xl border border-[#E5E7EB] bg-[#FFF8F8] px-3 py-2.5 text-sm text-[#1E1E1E] outline-none"
             />
             {forgotForm.formState.errors.otp && (
-              <p className="text-xs text-[#E06B5D]">
+              <p className="text-xs text-[#B91C1C]">
                 {forgotForm.formState.errors.otp.message}
               </p>
             )}
@@ -357,10 +357,10 @@ export default function LoginPage() {
               type="password"
               {...forgotForm.register("newPassword")}
               placeholder="New Password"
-              className="w-full rounded-xl border border-[#EBDDD1] bg-[#FFF8F1] px-3 py-2.5 text-sm text-[#1E1B18] outline-none"
+              className="w-full rounded-xl border border-[#E5E7EB] bg-[#FFF8F8] px-3 py-2.5 text-sm text-[#1E1E1E] outline-none"
             />
             {forgotForm.formState.errors.newPassword && (
-              <p className="text-xs text-[#E06B5D]">
+              <p className="text-xs text-[#B91C1C]">
                 {forgotForm.formState.errors.newPassword.message}
               </p>
             )}
@@ -369,17 +369,17 @@ export default function LoginPage() {
               type="password"
               {...forgotForm.register("confirmPassword")}
               placeholder="Confirm New Password"
-              className="w-full rounded-xl border border-[#EBDDD1] bg-[#FFF8F1] px-3 py-2.5 text-sm text-[#1E1B18] outline-none"
+              className="w-full rounded-xl border border-[#E5E7EB] bg-[#FFF8F8] px-3 py-2.5 text-sm text-[#1E1E1E] outline-none"
             />
             {forgotForm.formState.errors.confirmPassword && (
-              <p className="text-xs text-[#E06B5D]">
+              <p className="text-xs text-[#B91C1C]">
                 {forgotForm.formState.errors.confirmPassword.message}
               </p>
             )}
 
             <button
               type="submit"
-              className="w-full rounded-xl bg-[#4A3020] py-3 text-sm font-semibold text-white transition hover:bg-[#633F28]"
+              className="w-full rounded-xl bg-[#FF2D2D] py-3 text-sm font-semibold text-white transition hover:bg-[#E02424]"
             >
               Reset Password
             </button>

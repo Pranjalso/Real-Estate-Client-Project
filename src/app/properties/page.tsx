@@ -51,12 +51,12 @@ function FilterPanelContent() {
 
   return (
     <div className="space-y-5 text-sm">
-      <div className="flex items-center justify-between border-b border-[#EBDDD1] pb-3">
-        <h2 className="font-bold text-[#1E1B18]">Filters</h2>
+      <div className="flex items-center justify-between border-b border-[#E5E7EB] pb-3">
+        <h2 className="font-bold text-[#1E1E1E]">Filters</h2>
         <button
           type="button"
           onClick={resetFilters}
-          className="inline-flex items-center gap-1 text-xs font-semibold text-[#633F28] hover:text-[#F2994A]"
+          className="inline-flex items-center gap-1 text-xs font-semibold text-[#E02424] hover:text-[#0F766E]"
         >
           <RotateCcw className="h-3.5 w-3.5" />
           Clear All
@@ -65,13 +65,13 @@ function FilterPanelContent() {
 
       {/* Purpose */}
       <div>
-        <label className="text-xs font-semibold uppercase tracking-wider text-[#7A6A5D]">
+        <label className="text-xs font-semibold uppercase tracking-wider text-[#6B7280]">
           Purpose
         </label>
         <select
           value={purpose}
           onChange={(e) => setFilter("purpose", e.target.value)}
-          className="mt-1.5 w-full rounded-xl border border-[#EBDDD1] bg-[#FFF8F1] px-3 py-2 text-sm text-[#1E1B18] outline-none"
+          className="mt-1.5 w-full rounded-xl border border-[#E5E7EB] bg-[#FFF8F8] px-3 py-2 text-sm text-[#1E1E1E] outline-none"
         >
           <option value="">All Purposes</option>
           <option value="buy">Buy</option>
@@ -84,13 +84,13 @@ function FilterPanelContent() {
 
       {/* Property Type */}
       <div>
-        <label className="text-xs font-semibold uppercase tracking-wider text-[#7A6A5D]">
+        <label className="text-xs font-semibold uppercase tracking-wider text-[#6B7280]">
           Property Type
         </label>
         <select
           value={propertyType}
           onChange={(e) => setFilter("propertyType", e.target.value)}
-          className="mt-1.5 w-full rounded-xl border border-[#EBDDD1] bg-[#FFF8F1] px-3 py-2 text-sm text-[#1E1B18] outline-none"
+          className="mt-1.5 w-full rounded-xl border border-[#E5E7EB] bg-[#FFF8F8] px-3 py-2 text-sm text-[#1E1E1E] outline-none"
         >
           <option value="">All Types</option>
           <option value="apartment">Flat / Apartment</option>
@@ -103,13 +103,13 @@ function FilterPanelContent() {
 
       {/* Budget */}
       <div>
-        <label className="text-xs font-semibold uppercase tracking-wider text-[#7A6A5D]">
+        <label className="text-xs font-semibold uppercase tracking-wider text-[#6B7280]">
           Budget
         </label>
         <select
           value={budget}
           onChange={(e) => setFilter("budget", e.target.value)}
-          className="mt-1.5 w-full rounded-xl border border-[#EBDDD1] bg-[#FFF8F1] px-3 py-2 text-sm text-[#1E1B18] outline-none"
+          className="mt-1.5 w-full rounded-xl border border-[#E5E7EB] bg-[#FFF8F8] px-3 py-2 text-sm text-[#1E1E1E] outline-none"
         >
           <option value="">Any Budget</option>
           <option value="0-50L">Up to ₹50 L</option>
@@ -120,7 +120,7 @@ function FilterPanelContent() {
 
       {/* BHK */}
       <div>
-        <label className="text-xs font-semibold uppercase tracking-wider text-[#7A6A5D]">
+        <label className="text-xs font-semibold uppercase tracking-wider text-[#6B7280]">
           Bedrooms (BHK)
         </label>
         <div className="mt-2 flex flex-wrap gap-1.5">
@@ -131,8 +131,8 @@ function FilterPanelContent() {
               onClick={() => setFilter("bhk", bhk === item ? "" : item)}
               className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                 bhk === item
-                  ? "bg-[#4A3020] text-white"
-                  : "border border-[#EBDDD1] bg-[#FFF8F1] text-[#1E1B18] hover:bg-[#F7EBDD]"
+                  ? "bg-[#FF2D2D] text-white"
+                  : "border border-[#E5E7EB] bg-[#FFF8F8] text-[#1E1E1E] hover:bg-[#FFEFF0]"
               }`}
             >
               {item} BHK
@@ -143,7 +143,7 @@ function FilterPanelContent() {
 
       {/* Property Area */}
       <div>
-        <label className="text-xs font-semibold uppercase tracking-wider text-[#7A6A5D]">
+        <label className="text-xs font-semibold uppercase tracking-wider text-[#6B7280]">
           Property Area (Sq. Ft.)
         </label>
         <div className="mt-1.5 grid grid-cols-2 gap-2">
@@ -153,7 +153,7 @@ function FilterPanelContent() {
             value={minArea}
             onChange={(e) => setFilter("minArea", e.target.value)}
             placeholder="Min"
-            className="w-full rounded-xl border border-[#EBDDD1] bg-[#FFF8F1] px-3 py-2 text-xs text-[#1E1B18] outline-none"
+            className="w-full rounded-xl border border-[#E5E7EB] bg-[#FFF8F8] px-3 py-2 text-xs text-[#1E1E1E] outline-none"
           />
           <input
             type="number"
@@ -161,24 +161,24 @@ function FilterPanelContent() {
             value={maxArea}
             onChange={(e) => setFilter("maxArea", e.target.value)}
             placeholder="Max"
-            className="w-full rounded-xl border border-[#EBDDD1] bg-[#FFF8F1] px-3 py-2 text-xs text-[#1E1B18] outline-none"
+            className="w-full rounded-xl border border-[#E5E7EB] bg-[#FFF8F8] px-3 py-2 text-xs text-[#1E1E1E] outline-none"
           />
         </div>
       </div>
 
       {/* Locality */}
       <div>
-        <label className="text-xs font-semibold uppercase tracking-wider text-[#7A6A5D]">
+        <label className="text-xs font-semibold uppercase tracking-wider text-[#6B7280]">
           Locality
         </label>
-        <div className="mt-1.5 flex items-center gap-2 rounded-xl border border-[#EBDDD1] bg-[#FFF8F1] px-3 py-2">
-          <Search className="h-3.5 w-3.5 text-[#7A6A5D]" />
+        <div className="mt-1.5 flex items-center gap-2 rounded-xl border border-[#E5E7EB] bg-[#FFF8F8] px-3 py-2">
+          <Search className="h-3.5 w-3.5 text-[#6B7280]" />
           <input
             type="text"
             value={location}
             onChange={(e) => setFilter("location", e.target.value)}
             placeholder="e.g. Kolar Road, MP Nagar..."
-            className="w-full bg-transparent text-xs text-[#1E1B18] outline-none placeholder:text-[#7A6A5D]"
+            className="w-full bg-transparent text-xs text-[#1E1E1E] outline-none placeholder:text-[#6B7280]"
           />
         </div>
       </div>
@@ -289,26 +289,26 @@ function PropertiesContent() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       {/* Top Search Summary */}
-      <div className="flex flex-col gap-4 rounded-2xl border border-[#EBDDD1] bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-4 rounded-2xl border border-[#E5E7EB] bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#1E1B18]">
+          <h1 className="text-2xl font-bold tracking-tight text-[#1E1E1E]">
             Properties in Bhopal
           </h1>
-          <p className="mt-0.5 text-sm text-[#7A6A5D]">
-            Showing <span className="font-semibold text-[#1E1B18]">{filteredProperties.length}</span> matching properties
+          <p className="mt-0.5 text-sm text-[#6B7280]">
+            Showing <span className="font-semibold text-[#1E1E1E]">{filteredProperties.length}</span> matching properties
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
           {/* Mobile Filter Drawer */}
           <Drawer>
-            <DrawerTrigger className="inline-flex items-center gap-2 rounded-xl border border-[#EBDDD1] bg-[#FFF8F1] px-4 py-2 text-sm font-semibold text-[#4A3020] lg:hidden">
-              <SlidersHorizontal className="h-4 w-4 text-[#F2994A]" />
+            <DrawerTrigger className="inline-flex items-center gap-2 rounded-xl border border-[#E5E7EB] bg-[#FFF8F8] px-4 py-2 text-sm font-semibold text-[#FF2D2D] lg:hidden">
+              <SlidersHorizontal className="h-4 w-4 text-[#0F766E]" />
               Filters
             </DrawerTrigger>
-            <DrawerContent className="bg-[#FFF8F1] p-4">
+            <DrawerContent className="bg-[#FFF8F8] p-4">
               <DrawerHeader>
-                <DrawerTitle className="text-[#1E1B18]">
+                <DrawerTitle className="text-[#1E1E1E]">
                   Filter Properties
                 </DrawerTitle>
               </DrawerHeader>
@@ -322,7 +322,7 @@ function PropertiesContent() {
           <select
             value={sortBy}
             onChange={(e) => setFilter("sortBy", e.target.value as SortOption)}
-            className="rounded-xl border border-[#EBDDD1] bg-[#FFF8F1] px-3 py-2 text-sm font-medium text-[#1E1B18] outline-none"
+            className="rounded-xl border border-[#E5E7EB] bg-[#FFF8F8] px-3 py-2 text-sm font-medium text-[#1E1E1E] outline-none"
           >
             <option value="recommended">Sort: Recommended</option>
             <option value="recent">Recently Added</option>
@@ -338,7 +338,7 @@ function PropertiesContent() {
       <div className="mt-6 grid gap-6 lg:grid-cols-4">
         {/* Left Side: Scrollable Filter Panel (Desktop) */}
         <aside className="hidden lg:block">
-          <div className="sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto rounded-2xl border border-[#EBDDD1] bg-white p-5 shadow-sm">
+          <div className="sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto rounded-2xl border border-[#E5E7EB] bg-white p-5 shadow-sm">
             <FilterPanelContent />
           </div>
         </aside>
@@ -360,14 +360,14 @@ function PropertiesContent() {
             </div>
           ) : (
             /* No Results Found */
-            <div className="rounded-2xl border border-[#EBDDD1] bg-white p-8 text-center shadow-sm sm:p-12">
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#FFF8F1] text-[#F2994A]">
+            <div className="rounded-2xl border border-[#E5E7EB] bg-white p-8 text-center shadow-sm sm:p-12">
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#FFF8F8] text-[#0F766E]">
                 <X className="h-6 w-6" />
               </div>
-              <h2 className="mt-4 text-xl font-bold text-[#1E1B18]">
+              <h2 className="mt-4 text-xl font-bold text-[#1E1E1E]">
                 No properties found matching your search.
               </h2>
-              <p className="mt-1 text-sm text-[#7A6A5D]">
+              <p className="mt-1 text-sm text-[#6B7280]">
                 Try clearing filters, increasing your budget, or expanding your
                 location.
               </p>
@@ -376,7 +376,7 @@ function PropertiesContent() {
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="rounded-xl bg-[#4A3020] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#633F28]"
+                  className="rounded-xl bg-[#FF2D2D] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#E02424]"
                 >
                   Clear All Filters
                 </button>
@@ -385,16 +385,16 @@ function PropertiesContent() {
               {/* Notify Me Form */}
               <form
                 onSubmit={handleSubmit(onNotifySubmit)}
-                className="mx-auto mt-8 max-w-md rounded-2xl border border-[#EBDDD1] bg-[#FFF8F1] p-4 text-left"
+                className="mx-auto mt-8 max-w-md rounded-2xl border border-[#E5E7EB] bg-[#FFF8F8] p-4 text-left"
               >
-                <p className="flex items-center gap-2 text-sm font-semibold text-[#1E1B18]">
-                  <Bell className="h-4 w-4 text-[#F2994A]" />
+                <p className="flex items-center gap-2 text-sm font-semibold text-[#1E1E1E]">
+                  <Bell className="h-4 w-4 text-[#0F766E]" />
                   Notify Me When Matching Properties Are Available
                 </p>
                 <div className="mt-3 flex flex-col gap-2 sm:flex-row">
                   <select
                     {...register("channel")}
-                    className="rounded-xl border border-[#EBDDD1] bg-white px-3 py-2 text-xs font-semibold text-[#1E1B18] outline-none"
+                    className="rounded-xl border border-[#E5E7EB] bg-white px-3 py-2 text-xs font-semibold text-[#1E1E1E] outline-none"
                   >
                     <option value="WhatsApp">WhatsApp</option>
                     <option value="Email">Email</option>
@@ -403,17 +403,17 @@ function PropertiesContent() {
                     type="text"
                     {...register("contact")}
                     placeholder="Mobile number or email..."
-                    className="flex-1 rounded-xl border border-[#EBDDD1] bg-white px-3 py-2 text-xs text-[#1E1B18] outline-none"
+                    className="flex-1 rounded-xl border border-[#E5E7EB] bg-white px-3 py-2 text-xs text-[#1E1E1E] outline-none"
                   />
                   <button
                     type="submit"
-                    className="rounded-xl bg-[#4A3020] px-4 py-2 text-xs font-semibold text-white hover:bg-[#633F28]"
+                    className="rounded-xl bg-[#FF2D2D] px-4 py-2 text-xs font-semibold text-white hover:bg-[#E02424]"
                   >
                     Notify Me
                   </button>
                 </div>
                 {errors.contact && (
-                  <p className="mt-1.5 text-xs text-[#E06B5D]">
+                  <p className="mt-1.5 text-xs text-[#B91C1C]">
                     {errors.contact.message}
                   </p>
                 )}
@@ -430,7 +430,7 @@ export default function PropertiesPage() {
   return (
     <Suspense
       fallback={
-        <div className="mx-auto max-w-7xl px-4 py-12 text-sm text-[#7A6A5D] sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 py-12 text-sm text-[#6B7280] sm:px-6 lg:px-8">
           Loading properties...
         </div>
       }

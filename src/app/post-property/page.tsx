@@ -156,11 +156,11 @@ export default function PostPropertyPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-[#1E1B18]">
+        <h1 className="text-3xl font-bold text-[#1E1E1E]">
           Post Your Property
         </h1>
-        <p className="mt-1 text-sm text-[#7A6A5D]">
-          List your property on 2x property in 4 simple steps.
+        <p className="mt-1 text-sm text-[#6B7280]">
+          List your property on 2XPROPERTIES in 4 simple steps.
         </p>
 
         {/* Stepper */}
@@ -169,12 +169,12 @@ export default function PostPropertyPage() {
             <div key={label} className="flex flex-col gap-1.5">
               <div
                 className={`h-2 rounded-full transition ${
-                  idx <= step ? "bg-[#4A3020]" : "bg-[#EBDDD1]"
+                  idx <= step ? "bg-[#FF2D2D]" : "bg-[#E5E7EB]"
                 }`}
               />
               <span
                 className={`text-[11px] font-semibold sm:text-xs ${
-                  idx <= step ? "text-[#4A3020]" : "text-[#7A6A5D]"
+                  idx <= step ? "text-[#FF2D2D]" : "text-[#6B7280]"
                 }`}
               >
                 {idx + 1}. {label}
@@ -186,7 +186,7 @@ export default function PostPropertyPage() {
 
       <form
         onSubmit={form.handleSubmit(onSubmit)}
-        className="rounded-3xl border border-[#EBDDD1] bg-white p-6 shadow-sm sm:p-8"
+        className="rounded-3xl border border-[#E5E7EB] bg-white p-6 shadow-sm sm:p-8"
       >
         <motion.div
           key={step}
@@ -197,13 +197,13 @@ export default function PostPropertyPage() {
           {/* STEP 1: BASIC DETAILS */}
           {step === 0 && (
             <div className="space-y-4">
-              <h2 className="text-xl font-bold text-[#1E1B18]">
+              <h2 className="text-xl font-bold text-[#1E1E1E]">
                 Step 1: Basic Property Details
               </h2>
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="text-xs font-semibold text-[#7A6A5D]">
+                  <label className="text-xs font-semibold text-[#6B7280]">
                     Property Category
                   </label>
                   <select
@@ -213,7 +213,7 @@ export default function PostPropertyPage() {
                       form.setValue("category", val);
                       form.setValue("subtype", SUBTYPES[val][0]);
                     }}
-                    className="mt-1 w-full rounded-xl border border-[#EBDDD1] bg-[#FFF8F1] px-3 py-2.5 text-sm outline-none"
+                    className="mt-1 w-full rounded-xl border border-[#E5E7EB] bg-[#FFF8F8] px-3 py-2.5 text-sm outline-none"
                   >
                     <option value="Residential">Residential</option>
                     <option value="Commercial">Commercial</option>
@@ -222,12 +222,12 @@ export default function PostPropertyPage() {
                 </div>
 
                 <div>
-                  <label className="text-xs font-semibold text-[#7A6A5D]">
+                  <label className="text-xs font-semibold text-[#6B7280]">
                     Property Type / Subtype
                   </label>
                   <select
                     {...form.register("subtype")}
-                    className="mt-1 w-full rounded-xl border border-[#EBDDD1] bg-[#FFF8F1] px-3 py-2.5 text-sm outline-none"
+                    className="mt-1 w-full rounded-xl border border-[#E5E7EB] bg-[#FFF8F8] px-3 py-2.5 text-sm outline-none"
                   >
                     {SUBTYPES[category].map((sub) => (
                       <option key={sub} value={sub}>
@@ -238,26 +238,26 @@ export default function PostPropertyPage() {
                 </div>
 
                 <div>
-                  <label className="text-xs font-semibold text-[#7A6A5D]">
+                  <label className="text-xs font-semibold text-[#6B7280]">
                     City
                   </label>
                   <input
                     {...form.register("city")}
-                    className="mt-1 w-full rounded-xl border border-[#EBDDD1] bg-[#FFF8F1] px-3 py-2.5 text-sm outline-none"
+                    className="mt-1 w-full rounded-xl border border-[#E5E7EB] bg-[#FFF8F8] px-3 py-2.5 text-sm outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="text-xs font-semibold text-[#7A6A5D]">
+                  <label className="text-xs font-semibold text-[#6B7280]">
                     Area / Locality
                   </label>
                   <input
                     {...form.register("locality")}
                     placeholder="e.g. Kolar Road, Arera Colony"
-                    className="mt-1 w-full rounded-xl border border-[#EBDDD1] bg-[#FFF8F1] px-3 py-2.5 text-sm outline-none"
+                    className="mt-1 w-full rounded-xl border border-[#E5E7EB] bg-[#FFF8F8] px-3 py-2.5 text-sm outline-none"
                   />
                   {form.formState.errors.locality && (
-                    <p className="mt-1 text-xs text-[#E06B5D]">
+                    <p className="mt-1 text-xs text-[#B91C1C]">
                       {form.formState.errors.locality.message}
                     </p>
                   )}
@@ -265,16 +265,16 @@ export default function PostPropertyPage() {
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-[#7A6A5D]">
+                <label className="text-xs font-semibold text-[#6B7280]">
                   Complete Property Address
                 </label>
                 <input
                   {...form.register("address")}
                   placeholder="House/Flat No., Street, Society..."
-                  className="mt-1 w-full rounded-xl border border-[#EBDDD1] bg-[#FFF8F1] px-3 py-2.5 text-sm outline-none"
+                  className="mt-1 w-full rounded-xl border border-[#E5E7EB] bg-[#FFF8F8] px-3 py-2.5 text-sm outline-none"
                 />
                 {form.formState.errors.address && (
-                  <p className="mt-1 text-xs text-[#E06B5D]">
+                  <p className="mt-1 text-xs text-[#B91C1C]">
                     {form.formState.errors.address.message}
                   </p>
                 )}
@@ -282,28 +282,28 @@ export default function PostPropertyPage() {
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="text-xs font-semibold text-[#7A6A5D]">
+                  <label className="text-xs font-semibold text-[#6B7280]">
                     Expected Selling Price (₹)
                   </label>
                   <input
                     type="number"
                     {...form.register("expectedPrice")}
                     placeholder="e.g. 7500000"
-                    className="mt-1 w-full rounded-xl border border-[#EBDDD1] bg-[#FFF8F1] px-3 py-2.5 text-sm outline-none"
+                    className="mt-1 w-full rounded-xl border border-[#E5E7EB] bg-[#FFF8F8] px-3 py-2.5 text-sm outline-none"
                   />
                   {form.formState.errors.expectedPrice && (
-                    <p className="mt-1 text-xs text-[#E06B5D]">
+                    <p className="mt-1 text-xs text-[#B91C1C]">
                       {form.formState.errors.expectedPrice.message}
                     </p>
                   )}
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-[#7A6A5D]">
+                  <label className="text-xs font-semibold text-[#6B7280]">
                     Price Type
                   </label>
                   <select
                     {...form.register("priceType")}
-                    className="mt-1 w-full rounded-xl border border-[#EBDDD1] bg-[#FFF8F1] px-3 py-2.5 text-sm outline-none"
+                    className="mt-1 w-full rounded-xl border border-[#E5E7EB] bg-[#FFF8F8] px-3 py-2.5 text-sm outline-none"
                   >
                     <option value="Negotiable">Negotiable</option>
                     <option value="Fixed Price">Fixed Price</option>
@@ -312,22 +312,22 @@ export default function PostPropertyPage() {
               </div>
 
               {/* Property Valuation Tool */}
-              <div className="rounded-2xl border border-[#EBDDD1] bg-[#FFF8F1] p-4">
+              <div className="rounded-2xl border border-[#E5E7EB] bg-[#FFF8F8] p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="flex items-center gap-2 text-sm font-semibold text-[#4A3020]">
-                    <TrendingUp className="h-4 w-4 text-[#F2994A]" />
+                  <span className="flex items-center gap-2 text-sm font-semibold text-[#FF2D2D]">
+                    <TrendingUp className="h-4 w-4 text-[#0F766E]" />
                     Property Valuation Tool
                   </span>
                   <button
                     type="button"
                     onClick={() => setShowValuation((v) => !v)}
-                    className="rounded-lg bg-[#4A3020] px-3 py-1.5 text-xs font-semibold text-white"
+                    className="rounded-lg bg-[#FF2D2D] px-3 py-1.5 text-xs font-semibold text-white"
                   >
                     {showValuation ? "Hide Estimate" : "Check Market Value"}
                   </button>
                 </div>
                 {showValuation && (
-                  <p className="mt-2 text-xs text-[#7A6A5D]">
+                  <p className="mt-2 text-xs text-[#6B7280]">
                     Estimated Bhopal market range for {values.subtype} in{" "}
                     {values.locality || "your locality"}: ₹68,00,000 – ₹78,50,000
                     (indicative).
@@ -337,12 +337,12 @@ export default function PostPropertyPage() {
 
               <div className="grid gap-4 sm:grid-cols-3">
                 <div>
-                  <label className="text-xs font-semibold text-[#7A6A5D]">
+                  <label className="text-xs font-semibold text-[#6B7280]">
                     Listed By
                   </label>
                   <select
                     {...form.register("listedBy")}
-                    className="mt-1 w-full rounded-xl border border-[#EBDDD1] bg-[#FFF8F1] px-3 py-2.5 text-sm outline-none"
+                    className="mt-1 w-full rounded-xl border border-[#E5E7EB] bg-[#FFF8F8] px-3 py-2.5 text-sm outline-none"
                   >
                     <option value="Owner">Owner</option>
                     <option value="Agent">Agent</option>
@@ -352,22 +352,22 @@ export default function PostPropertyPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-[#7A6A5D]">
+                  <label className="text-xs font-semibold text-[#6B7280]">
                     Seller Name
                   </label>
                   <input
                     {...form.register("sellerName")}
-                    className="mt-1 w-full rounded-xl border border-[#EBDDD1] bg-[#FFF8F1] px-3 py-2.5 text-sm outline-none"
+                    className="mt-1 w-full rounded-xl border border-[#E5E7EB] bg-[#FFF8F8] px-3 py-2.5 text-sm outline-none"
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-[#7A6A5D]">
+                  <label className="text-xs font-semibold text-[#6B7280]">
                     Contact Number
                   </label>
                   <input
                     {...form.register("contactNumber")}
                     placeholder="10-digit mobile"
-                    className="mt-1 w-full rounded-xl border border-[#EBDDD1] bg-[#FFF8F1] px-3 py-2.5 text-sm outline-none"
+                    className="mt-1 w-full rounded-xl border border-[#E5E7EB] bg-[#FFF8F8] px-3 py-2.5 text-sm outline-none"
                   />
                 </div>
               </div>
@@ -377,39 +377,39 @@ export default function PostPropertyPage() {
           {/* STEP 2: TECHNICAL DETAILS */}
           {step === 1 && (
             <div className="space-y-4">
-              <h2 className="text-xl font-bold text-[#1E1B18]">
+              <h2 className="text-xl font-bold text-[#1E1E1E]">
                 Step 2: Technical Property Details
               </h2>
 
               <div className="grid gap-4 sm:grid-cols-3">
                 <div>
-                  <label className="text-xs font-semibold text-[#7A6A5D]">
+                  <label className="text-xs font-semibold text-[#6B7280]">
                     Plot Area (Sq. Ft.)
                   </label>
                   <input
                     {...form.register("plotArea")}
                     placeholder="e.g. 1500"
-                    className="mt-1 w-full rounded-xl border border-[#EBDDD1] bg-[#FFF8F1] px-3 py-2.5 text-sm outline-none"
+                    className="mt-1 w-full rounded-xl border border-[#E5E7EB] bg-[#FFF8F8] px-3 py-2.5 text-sm outline-none"
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-[#7A6A5D]">
+                  <label className="text-xs font-semibold text-[#6B7280]">
                     Built-up Area (Sq. Ft.)
                   </label>
                   <input
                     {...form.register("builtUpArea")}
                     placeholder="e.g. 1350"
-                    className="mt-1 w-full rounded-xl border border-[#EBDDD1] bg-[#FFF8F1] px-3 py-2.5 text-sm outline-none"
+                    className="mt-1 w-full rounded-xl border border-[#E5E7EB] bg-[#FFF8F8] px-3 py-2.5 text-sm outline-none"
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-[#7A6A5D]">
+                  <label className="text-xs font-semibold text-[#6B7280]">
                     Carpet Area (Sq. Ft.)
                   </label>
                   <input
                     {...form.register("carpetArea")}
                     placeholder="e.g. 1150"
-                    className="mt-1 w-full rounded-xl border border-[#EBDDD1] bg-[#FFF8F1] px-3 py-2.5 text-sm outline-none"
+                    className="mt-1 w-full rounded-xl border border-[#E5E7EB] bg-[#FFF8F8] px-3 py-2.5 text-sm outline-none"
                   />
                 </div>
               </div>
@@ -417,12 +417,12 @@ export default function PostPropertyPage() {
               {category === "Residential" && (
                 <div className="grid gap-4 sm:grid-cols-3">
                   <div>
-                    <label className="text-xs font-semibold text-[#7A6A5D]">
+                    <label className="text-xs font-semibold text-[#6B7280]">
                       BHK
                     </label>
                     <select
                       {...form.register("bhk")}
-                      className="mt-1 w-full rounded-xl border border-[#EBDDD1] bg-[#FFF8F1] px-3 py-2.5 text-sm outline-none"
+                      className="mt-1 w-full rounded-xl border border-[#E5E7EB] bg-[#FFF8F8] px-3 py-2.5 text-sm outline-none"
                     >
                       <option value="1 BHK">1 BHK</option>
                       <option value="2 BHK">2 BHK</option>
@@ -432,12 +432,12 @@ export default function PostPropertyPage() {
                     </select>
                   </div>
                   <div>
-                    <label className="text-xs font-semibold text-[#7A6A5D]">
+                    <label className="text-xs font-semibold text-[#6B7280]">
                       Furnishing Status
                     </label>
                     <select
                       {...form.register("furnishing")}
-                      className="mt-1 w-full rounded-xl border border-[#EBDDD1] bg-[#FFF8F1] px-3 py-2.5 text-sm outline-none"
+                      className="mt-1 w-full rounded-xl border border-[#E5E7EB] bg-[#FFF8F8] px-3 py-2.5 text-sm outline-none"
                     >
                       <option value="Furnished">Furnished</option>
                       <option value="Semi-Furnished">Semi-Furnished</option>
@@ -445,12 +445,12 @@ export default function PostPropertyPage() {
                     </select>
                   </div>
                   <div>
-                    <label className="text-xs font-semibold text-[#7A6A5D]">
+                    <label className="text-xs font-semibold text-[#6B7280]">
                       Construction Status
                     </label>
                     <select
                       {...form.register("constructionStatus")}
-                      className="mt-1 w-full rounded-xl border border-[#EBDDD1] bg-[#FFF8F1] px-3 py-2.5 text-sm outline-none"
+                      className="mt-1 w-full rounded-xl border border-[#E5E7EB] bg-[#FFF8F8] px-3 py-2.5 text-sm outline-none"
                     >
                       <option value="Ready to Move">Ready to Move</option>
                       <option value="Under Construction">Under Construction</option>
@@ -460,7 +460,7 @@ export default function PostPropertyPage() {
               )}
 
               <div>
-                <label className="text-xs font-semibold text-[#7A6A5D]">
+                <label className="text-xs font-semibold text-[#6B7280]">
                   Amenities &amp; Facilities
                 </label>
                 <div className="mt-2 flex flex-wrap gap-2">
@@ -473,8 +473,8 @@ export default function PostPropertyPage() {
                         onClick={() => toggleAmenity(item)}
                         className={`rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
                           selected
-                            ? "bg-[#4A3020] text-white"
-                            : "border border-[#EBDDD1] bg-[#FFF8F1] text-[#1E1B18]"
+                            ? "bg-[#FF2D2D] text-white"
+                            : "border border-[#E5E7EB] bg-[#FFF8F8] text-[#1E1E1E]"
                         }`}
                       >
                         {item}
@@ -489,7 +489,7 @@ export default function PostPropertyPage() {
           {/* STEP 3: PHOTOS & DESCRIPTION */}
           {step === 2 && (
             <div className="space-y-4">
-              <h2 className="text-xl font-bold text-[#1E1B18]">
+              <h2 className="text-xl font-bold text-[#1E1E1E]">
                 Step 3: Property Photos &amp; Description
               </h2>
 
@@ -501,10 +501,10 @@ export default function PostPropertyPage() {
                 ].map((slot) => (
                   <label
                     key={slot}
-                    className="flex cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed border-[#EBDDD1] bg-[#FFF8F1] p-6 text-center transition hover:border-[#F2994A]"
+                    className="flex cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed border-[#E5E7EB] bg-[#FFF8F8] p-6 text-center transition hover:border-[#0F766E]"
                   >
-                    <ImagePlus className="h-6 w-6 text-[#F2994A]" />
-                    <span className="mt-2 text-xs font-semibold text-[#1E1B18]">
+                    <ImagePlus className="h-6 w-6 text-[#0F766E]" />
+                    <span className="mt-2 text-xs font-semibold text-[#1E1E1E]">
                       {slot}
                     </span>
                     <input type="file" accept="image/*" className="hidden" />
@@ -513,17 +513,17 @@ export default function PostPropertyPage() {
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-[#7A6A5D]">
+                <label className="text-xs font-semibold text-[#6B7280]">
                   Detailed Property Description
                 </label>
                 <textarea
                   {...form.register("description")}
                   rows={4}
                   placeholder="Describe layout, construction quality, nearby landmarks, and special features..."
-                  className="mt-1 w-full rounded-xl border border-[#EBDDD1] bg-[#FFF8F1] px-3 py-2.5 text-sm outline-none"
+                  className="mt-1 w-full rounded-xl border border-[#E5E7EB] bg-[#FFF8F8] px-3 py-2.5 text-sm outline-none"
                 />
                 {form.formState.errors.description && (
-                  <p className="mt-1 text-xs text-[#E06B5D]">
+                  <p className="mt-1 text-xs text-[#B91C1C]">
                     {form.formState.errors.description.message}
                   </p>
                 )}
@@ -534,10 +534,10 @@ export default function PostPropertyPage() {
           {/* STEP 4: REVIEW & SUBMIT */}
           {step === 3 && (
             <div className="space-y-4">
-              <h2 className="text-xl font-bold text-[#1E1B18]">
+              <h2 className="text-xl font-bold text-[#1E1E1E]">
                 Step 4: Review &amp; Submit Listing
               </h2>
-              <div className="space-y-2 rounded-2xl border border-[#EBDDD1] bg-[#FFF8F1] p-5 text-sm">
+              <div className="space-y-2 rounded-2xl border border-[#E5E7EB] bg-[#FFF8F8] p-5 text-sm">
                 <p>
                   <span className="font-semibold">Category:</span>{" "}
                   {values.category} ({values.subtype})
@@ -564,12 +564,12 @@ export default function PostPropertyPage() {
         </motion.div>
 
         {/* Navigation Buttons */}
-        <div className="mt-8 flex items-center justify-between border-t border-[#EBDDD1] pt-5">
+        <div className="mt-8 flex items-center justify-between border-t border-[#E5E7EB] pt-5">
           <button
             type="button"
             disabled={step === 0}
             onClick={() => setStep((s) => Math.max(s - 1, 0))}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[#EBDDD1] bg-[#FFF8F1] px-4 py-2.5 text-sm font-semibold text-[#4A3020] disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#E5E7EB] bg-[#FFF8F8] px-4 py-2.5 text-sm font-semibold text-[#FF2D2D] disabled:opacity-40"
           >
             <ArrowLeft className="h-4 w-4" />
             Previous
@@ -579,7 +579,7 @@ export default function PostPropertyPage() {
             <button
               type="button"
               onClick={handleNext}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#4A3020] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#633F28]"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#FF2D2D] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#E02424]"
             >
               Next
               <ArrowRight className="h-4 w-4" />
@@ -587,9 +587,9 @@ export default function PostPropertyPage() {
           ) : (
             <button
               type="submit"
-              className="inline-flex items-center gap-2 rounded-xl bg-[#4A3020] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#633F28]"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#FF2D2D] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#E02424]"
             >
-              <CheckCircle2 className="h-4 w-4 text-[#FFC978]" />
+              <CheckCircle2 className="h-4 w-4 text-[#FFE5E5]" />
               Submit Listing
             </button>
           )}
