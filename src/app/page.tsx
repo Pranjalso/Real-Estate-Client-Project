@@ -43,7 +43,7 @@ const POPULAR_LOCATIONS = [
 
 export default function HomePage() {
   const featuredProperties = PROPERTIES.filter((p) => p.featured);
-  const recentlyAdded = PROPERTIES.slice(0, 3);
+  const recentlyAdded = PROPERTIES.slice(1, 4);
   const recommendedProperties = PROPERTIES.slice(3, 6);
 
   return (
@@ -64,13 +64,13 @@ export default function HomePage() {
           className="absolute inset-0 block h-full w-full object-cover md:hidden"
         />
 
-        {/* Warm Bhopal Sunset Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#1E1E1E]/70 via-[#FF2D2D]/55 to-[#1E1E1E]/80" />
+        {/* Light Scrim for Crisp Image & Readable Text */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/20 to-black/55" />
 
         {/* Hero Content & Smart Search Engine */}
         <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-3xl text-center text-white">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#FFE5E5]/40 bg-[#FF2D2D]/70 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-[#FFE5E5] backdrop-blur-sm">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#FFE5E5]/40 bg-[#FF2D2D]/85 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-[#FFE5E5]">
               Bhopal&apos;s Real Estate Platform
             </span>
             <h1 className="mt-5 text-3xl font-bold tracking-tight text-white drop-shadow-sm sm:text-5xl lg:text-6xl">
@@ -275,7 +275,7 @@ export default function HomePage() {
       </section>
 
       {/* Promotional Seller CTA Banner */}
-      <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
+      <section className="mx-auto max-w-7xl px-4 pb-12 sm:px-6 sm:pb-16 lg:px-8">
         <div className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-gradient-to-r from-[#1E1E1E] to-[#2B2B2B] p-8 text-white shadow-lg sm:flex-row sm:items-center sm:p-10">
           <div>
             <span className="text-xs font-semibold uppercase tracking-widest text-[#FFE5E5]">
@@ -295,6 +295,203 @@ export default function HomePage() {
           >
             Post Property Free
           </Link>
+        </div>
+      </section>
+
+      {/* Services Grid */}
+      <section className="border-y border-[#E5E7EB] bg-white py-12 sm:py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="text-center">
+            <h2 className="text-2xl font-bold tracking-tight text-[#1E1E1E] sm:text-3xl">
+              Real Estate Services
+            </h2>
+            <p className="mt-1 text-sm text-[#6B7280]">
+              Everything you need for buying, renting, and managing property in Bhopal.
+            </p>
+          </div>
+
+          <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+            {[
+              { title: "Builder Projects", badge: "New", href: "/properties?purpose=new-projects" },
+              { title: "Sale Agreement", badge: "New", href: "/contact" },
+              { title: "Home Loan", badge: "", href: "/contact" },
+              { title: "Property Legal Services", badge: "", href: "/contact" },
+              { title: "Home Interiors", badge: "Popular", href: "/contact" },
+              { title: "NRI Property Desk", badge: "", href: "/contact" },
+            ].map((service) => (
+              <Link
+                key={service.title}
+                href={service.href}
+                className="group relative flex flex-col items-center justify-center rounded-2xl border border-[#E5E7EB] bg-[#FFF8F8]/60 p-5 text-center transition hover:border-[#FF2D2D] hover:bg-white hover:shadow-md"
+              >
+                {service.badge && (
+                  <span className="mb-2 rounded-full bg-[#FFE5E5] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#FF2D2D]">
+                    {service.badge}
+                  </span>
+                )}
+                <span className="text-sm font-semibold text-[#1E1E1E] group-hover:text-[#FF2D2D]">
+                  {service.title}
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Why Use Us */}
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+        <div className="text-center">
+          <h2 className="text-2xl font-bold tracking-tight text-[#1E1E1E] sm:text-3xl">
+            Why Use Our Platform
+          </h2>
+        </div>
+
+        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            {
+              title: "Direct & Verified",
+              desc: "Connect directly with verified owners and trusted local builders.",
+            },
+            {
+              title: "Free Listing",
+              desc: "Easy property listing process with quick WhatsApp & dashboard support.",
+            },
+            {
+              title: "Shortlist Without Visit",
+              desc: "Complete property details, area specs, and photos before you visit.",
+            },
+            {
+              title: "Agreement & Legal Help",
+              desc: "Assistance in drafting rental agreements, sale deeds, and paperwork.",
+            },
+          ].map((item) => (
+            <div
+              key={item.title}
+              className="rounded-2xl border border-[#E5E7EB] bg-white p-6 text-center shadow-sm"
+            >
+              <h3 className="text-base font-bold text-[#1E1E1E]">{item.title}</h3>
+              <p className="mt-2 text-xs leading-relaxed text-[#6B7280]">{item.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Business Assist Plan for Builders */}
+      <section className="mx-auto max-w-7xl px-4 pb-12 sm:px-6 sm:pb-16 lg:px-8">
+        <div className="flex flex-col items-start justify-between gap-6 rounded-3xl border border-[#E5E7EB] bg-white p-8 shadow-sm sm:flex-row sm:items-center sm:p-10">
+          <div>
+            <span className="text-xs font-semibold uppercase tracking-widest text-[#0F766E]">
+              Business Assist Plan for Builders
+            </span>
+            <h2 className="mt-2 text-2xl font-bold text-[#1E1E1E]">
+              Get in touch with us to sell or rent your projects
+            </h2>
+            <p className="mt-1.5 text-sm text-[#6B7280]">
+              Dedicated builder desk for new launches, townships, and commercial spaces in Bhopal.
+            </p>
+          </div>
+          <Link
+            href="/contact"
+            className="shrink-0 rounded-xl bg-[#FF2D2D] px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#E02424]"
+          >
+            Enquire Now
+          </Link>
+        </div>
+      </section>
+
+      {/* We Make A Difference (Impact Stats) */}
+      <section className="border-y border-[#E5E7EB] bg-white py-12 sm:py-16">
+        <div className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
+          <h2 className="text-2xl font-bold tracking-tight text-[#1E1E1E] sm:text-3xl">
+            We Make A Difference
+          </h2>
+          <div className="mt-10 grid gap-8 sm:grid-cols-3">
+            {[
+              { value: "₹130 Cr+", label: "Brokerage Saved Monthly" },
+              { value: "30 Lakh+", label: "Customers Connected Monthly" },
+              { value: "2 Lakh+", label: "New Listings Monthly" },
+            ].map((stat) => (
+              <div key={stat.label} className="flex flex-col items-center">
+                <div className="flex h-32 w-32 items-center justify-center rounded-full border-2 border-[#FF2D2D] bg-[#FFF8F8] text-xl font-extrabold text-[#FF2D2D]">
+                  {stat.value}
+                </div>
+                <p className="mt-3 text-sm font-semibold text-[#1E1E1E]">{stat.label}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Customer Reviews */}
+      <section className="bg-[#1E1E1E] py-12 text-white sm:py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 className="text-center text-2xl font-bold sm:text-3xl">
+            Our Customers Love Us
+          </h2>
+          <div className="mt-8 grid gap-6 sm:grid-cols-3">
+            {[
+              {
+                name: "Shubham K.",
+                title: "Helps us to find good properties",
+                quote:
+                  "The site really helped us find verified properties in the least amount of time without any hassle.",
+              },
+              {
+                name: "Lisa D.",
+                title: "It's a nice experience",
+                quote:
+                  "Great experience! They helped me find a new home to stay as I was relocating to Bhopal.",
+              },
+              {
+                name: "Kishore R.",
+                title: "Found a great place to stay",
+                quote:
+                  "Smooth coordination and genuine listings. What you see in the photos is what you get.",
+              },
+            ].map((review) => (
+              <div
+                key={review.name}
+                className="rounded-2xl bg-white p-6 text-[#1E1E1E] shadow-md"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="text-sm font-bold">{review.name}</span>
+                  <span className="text-xs font-semibold text-[#0F766E]">★★★★★</span>
+                </div>
+                <h3 className="mt-3 text-sm font-bold">{review.title}</h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-[#6B7280]">
+                  &ldquo;{review.quote}&rdquo;
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* App Download Section */}
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+        <div className="flex flex-col items-center justify-between gap-6 rounded-3xl border border-[#E5E7EB] bg-white p-8 text-center shadow-sm sm:flex-row sm:p-10 sm:text-left">
+          <div>
+            <h2 className="text-2xl font-bold text-[#FF2D2D] sm:text-3xl">
+              Find A New Home On The Go
+            </h2>
+            <p className="mt-2 text-sm text-[#6B7280]">
+              Download our app — where convenience is at your fingertips.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <Link
+              href="/properties"
+              className="rounded-xl bg-[#1E1E1E] px-5 py-3 text-xs font-bold text-white transition hover:bg-black"
+            >
+              Get it on Google Play
+            </Link>
+            <Link
+              href="/properties"
+              className="rounded-xl bg-[#1E1E1E] px-5 py-3 text-xs font-bold text-white transition hover:bg-black"
+            >
+              Download on App Store
+            </Link>
+          </div>
         </div>
       </section>
     </div>

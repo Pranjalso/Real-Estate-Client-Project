@@ -231,6 +231,27 @@ export function SmartSearchBar() {
 
   return (
     <div ref={containerRef} className="mx-auto w-full max-w-6xl">
+      {/* Top Quick Purpose Tabs (Buy / Rent / Commercial) */}
+      <div className="mx-auto mb-2 flex w-fit items-center rounded-t-xl border border-b-0 border-[#E5E7EB] bg-white/95 px-2 pt-1.5 backdrop-blur-md">
+        {(["Buy", "Rent", "Commercial"] as Purpose[]).map((tab) => {
+          const isActive = purpose === tab;
+          return (
+            <button
+              key={tab}
+              type="button"
+              onClick={() => handlePurposeChange(tab)}
+              className={`border-b-2 px-5 py-2 text-sm font-semibold transition ${
+                isActive
+                  ? "border-[#FF2D2D] text-[#FF2D2D]"
+                  : "border-transparent text-[#6B7280] hover:text-[#1E1E1E]"
+              }`}
+            >
+              {tab}
+            </button>
+          );
+        })}
+      </div>
+
       <form
         onSubmit={handleSearch}
         className="relative z-30 flex flex-col gap-2 rounded-2xl border border-[#E5E7EB] bg-white/95 p-2 shadow-2xl backdrop-blur-md lg:flex-row lg:items-center lg:gap-0 lg:p-2"
@@ -596,6 +617,70 @@ export function SmartSearchBar() {
             </div>
           </div>
         )}
+      </div>
+
+      {/* Quick Sub-Filters Bar (Full House / Land-Plot / BHK / Status / New Builder Projects) */}
+      <div className="mt-2.5 flex flex-wrap items-center justify-center gap-3 rounded-xl border border-[#E5E7EB]/80 bg-white/95 px-4 py-2.5 text-xs shadow-sm backdrop-blur-md sm:justify-between">
+        <div className="flex items-center gap-4">
+          <label className="flex cursor-pointer items-center gap-1.5 font-medium text-[#1E1E1E]">
+            <input
+              type="radio"
+              name="quick-category"
+              checked={propertyType !== "Residential Plot" && propertyType !== "Land"}
+              onChange={() => setPropertyType("")}
+              className="h-3.5 w-3.5 accent-[#0F766E]"
+            />
+            Full House
+          </label>
+          <label className="flex cursor-pointer items-center gap-1.5 font-medium text-[#1E1E1E]">
+            <input
+              type="radio"
+              name="quick-category"
+              checked={propertyType === "Residential Plot" || propertyType === "Land"}
+              onChange={() => setPropertyType("Residential Plot")}
+              className="h-3.5 w-3.5 accent-[#0F766E]"
+            />
+            Land/Plot
+          </label>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2.5">
+          <select
+            value={bhk}
+            onChange={(e) => setBhk(e.target.value)}
+            aria-label="BHK Type"
+            className="rounded-lg border border-[#E5E7EB] bg-[#FFF8F8] px-2.5 py-1.5 text-xs font-medium text-[#1E1E1E] outline-none"
+          >
+            <option value="">BHK Type</option>
+            <option value="1 BHK">1 BHK</option>
+            <option value="2 BHK">2 BHK</option>
+            <option value="3 BHK">3 BHK</option>
+            <option value="4+ BHK">4+ BHK</option>
+          </select>
+
+          <select
+            value={constructionStatus}
+            onChange={(e) => setConstructionStatus(e.target.value)}
+            aria-label="Property Status"
+            className="rounded-lg border border-[#E5E7EB] bg-[#FFF8F8] px-2.5 py-1.5 text-xs font-medium text-[#1E1E1E] outline-none"
+          >
+            <option value="">Property Status</option>
+            <option value="Ready to Move">Ready to Move</option>
+            <option value="Under Construction">Under Construction</option>
+          </select>
+
+          <label className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-[#FFF8F8] px-2.5 py-1.5 font-medium text-[#1E1E1E]">
+            <input
+              type="checkbox"
+              checked={purpose === "New Projects"}
+              onChange={(e) =>
+                handlePurposeChange(e.target.checked ? "New Projects" : "Buy")
+              }
+              className="h-3.5 w-3.5 accent-[#FF2D2D]"
+            />
+            New Builder Projects
+          </label>
+        </div>
       </div>
     </div>
   );

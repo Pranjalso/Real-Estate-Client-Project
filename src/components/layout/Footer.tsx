@@ -37,9 +37,12 @@ export function Footer() {
           {/* Brand (Full width on mobile) */}
           <div className="col-span-2 lg:col-span-1">
             <Link href="/" className="inline-flex items-center gap-2.5">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FF2D2D] text-base font-black tracking-tighter text-white shadow-sm">
-                2x
-              </span>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/2x-logo.jpg"
+                alt="2XPROPERTIES"
+                className="h-11 w-11 rounded-full object-cover shadow-sm"
+              />
               <span className="text-lg font-extrabold tracking-tight text-white">
                 2XPROPERTIES
               </span>

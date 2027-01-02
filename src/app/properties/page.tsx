@@ -334,19 +334,19 @@ function PropertiesContent() {
         </div>
       </div>
 
-      {/* Main Split Layout */}
-      <div className="mt-6 grid gap-6 lg:grid-cols-4">
+      {/* Main 3-Column Layout */}
+      <div className="mt-6 grid gap-6 lg:grid-cols-12">
         {/* Left Side: Scrollable Filter Panel (Desktop) */}
-        <aside className="hidden lg:block">
+        <aside className="hidden lg:col-span-3 lg:block">
           <div className="sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto rounded-2xl border border-[#E5E7EB] bg-white p-5 shadow-sm">
             <FilterPanelContent />
           </div>
         </aside>
 
-        {/* Right Side: Property Listings */}
-        <div className="lg:col-span-3">
+        {/* Center: Property Listings */}
+        <div className="lg:col-span-7">
           {filteredProperties.length > 0 ? (
-            <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+            <div className="grid gap-6 sm:grid-cols-2">
               {filteredProperties.map((property, index) => (
                 <motion.div
                   key={property.id}
@@ -421,6 +421,40 @@ function PropertiesContent() {
             </div>
           )}
         </div>
+
+        {/* Right Side: Quick Links / People Also Searched For */}
+        <aside className="hidden lg:col-span-2 lg:block">
+          <div className="sticky top-20 space-y-5 rounded-2xl border border-[#E5E7EB] bg-white p-4 shadow-sm">
+            <div>
+              <h3 className="text-xs font-bold uppercase tracking-wider text-[#FF2D2D]">
+                Quick Links
+              </h3>
+              <p className="mt-1 text-[11px] font-semibold text-[#6B7280]">
+                People also searched for
+              </p>
+              <ul className="mt-3 space-y-2 text-xs text-[#1E1E1E]">
+                {[
+                  { label: "Plots in Kolar Road", q: "Kolar Road" },
+                  { label: "Flats in Arera Colony", q: "Arera Colony" },
+                  { label: "Villas in Bawadiya Kalan", q: "Bawadiya Kalan" },
+                  { label: "Homes in Ayodhya Bypass", q: "Ayodhya Bypass" },
+                  { label: "Commercial in MP Nagar", q: "MP Nagar" },
+                  { label: "Projects on Hoshangabad Rd", q: "Hoshangabad Road" },
+                ].map((item) => (
+                  <li key={item.q}>
+                    <button
+                      type="button"
+                      onClick={() => setFilter("location", item.q)}
+                      className="text-left text-[#6B7280] transition hover:text-[#FF2D2D] hover:underline"
+                    >
+                      • {item.label}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </aside>
       </div>
     </div>
   );

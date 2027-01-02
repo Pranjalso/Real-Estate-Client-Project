@@ -1,8 +1,18 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
-import { Building2, Home, KeyRound, Menu, PlusCircle, Store, X } from "lucide-react";
+import {
+  Building2,
+  ChevronDown,
+  Home,
+  KeyRound,
+  Menu,
+  PlusCircle,
+  Store,
+  User,
+  X,
+} from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 
 const NAV_LINKS = [
@@ -14,15 +24,35 @@ const NAV_LINKS = [
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const navRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    function handleClickOutside(e: MouseEvent) {
+      if (navRef.current && !navRef.current.contains(e.target as Node)) {
+        setProfileOpen(false);
+        setMenuOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[#E5E7EB] bg-[#FFF8F8]/95 backdrop-blur-md">
+    <header
+      ref={navRef}
+      className="sticky top-0 z-50 border-b border-[#E5E7EB] bg-[#FFF8F8]/95 backdrop-blur-md"
+    >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Company Logo */}
         <Link href="/" className="flex items-center gap-2.5 text-[#1E1E1E]">
-          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FF2D2D] text-base font-black tracking-tighter text-white shadow-sm">
-            2x
-          </span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/2x-logo.jpg"
+            alt="2XPROPERTIES"
+            className="h-11 w-11 rounded-full object-cover shadow-sm"
+          />
           <span className="text-lg font-extrabold tracking-tight text-[#1E1E1E]">
             2XPROPERTIES
           </span>
@@ -42,7 +72,7 @@ export function Navbar() {
         </nav>
 
         {/* Desktop Actions */}
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="relative hidden items-center gap-3 md:flex">
           <Link
             href="/post-property"
             className="rounded-xl border border-[#E5E7EB] bg-white px-4 py-2 text-sm font-semibold text-[#FF2D2D] transition hover:border-[#E02424] hover:bg-[#FFEFF0]"
@@ -55,6 +85,92 @@ export function Navbar() {
           >
             Sign In
           </Link>
+
+          {/* Profile Dropdown */}
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => {
+                setProfileOpen((p) => !p);
+                setMenuOpen(false);
+              }}
+              className="flex items-center gap-1.5 rounded-xl border border-[#E5E7EB] bg-white px-3 py-2 text-sm font-medium text-[#1E1E1E] transition hover:bg-[#FFF8F8]"
+            >
+              <User className="h-4 w-4 text-[#0F766E]" />
+              <span>Account</span>
+              <ChevronDown className="h-3.5 w-3.5 text-[#6B7280]" />
+            </button>
+
+            {profileOpen && (
+              <div className="absolute right-0 top-full z-50 mt-2 w-60 rounded-2xl border border-[#E5E7EB] bg-white py-2 shadow-xl">
+                {[
+                  { label: "Profile", href: "/dashboard" },
+                  { label: "My Chats", href: "/dashboard" },
+                  { label: "My Residential Plan", href: "/dashboard" },
+                  { label: "My Commercial Plan", href: "/dashboard" },
+                  { label: "My Dashboard", href: "/dashboard" },
+                  { label: "My Listing", href: "/dashboard" },
+                  { label: "My Rental Agreements", href: "/dashboard" },
+                  { label: "Sign Out", href: "/login" },
+                ].map((item) => (
+                  <Link
+                    key={item.label}
+                    href={item.href}
+                    onClick={() => setProfileOpen(false)}
+                    className="block border-b border-[#F3F4F6] px-4 py-2.5 text-sm text-[#1E1E1E] transition last:border-b-0 hover:bg-[#FFF8F8] hover:text-[#FF2D2D]"
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* Hamburger Menu Dropdown */}
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => {
+                setMenuOpen((p) => !p);
+                setProfileOpen(false);
+              }}
+              className="flex items-center gap-1.5 rounded-xl border border-[#E5E7EB] bg-white px-3 py-2 text-sm font-medium text-[#1E1E1E] transition hover:bg-[#FFF8F8]"
+            >
+              <Menu className="h-4 w-4 text-[#1E1E1E]" />
+              <span>Menu</span>
+            </button>
+
+            {menuOpen && (
+              <div className="absolute right-0 top-full z-50 mt-2 max-h-[75vh] w-64 overflow-y-auto rounded-2xl border border-[#E5E7EB] bg-white py-2 shadow-xl">
+                {[
+                  { label: "Post Your Property", href: "/post-property" },
+                  { label: "Rental Agreement", href: "/contact" },
+                  { label: "Painting & Cleaning", href: "/contact" },
+                  { label: "Packers and Movers", href: "/contact" },
+                  { label: "Refer & Earn", href: "/contact" },
+                  { label: "Rent Receipts", href: "/contact" },
+                  { label: "Tenant Plans", href: "/properties?purpose=rent" },
+                  { label: "Owner Plans", href: "/post-property" },
+                  { label: "Buyer Plans", href: "/properties?purpose=buy" },
+                  { label: "Seller Plans", href: "/post-property" },
+                  { label: "Commercial Plans", href: "/properties?purpose=commercial" },
+                  { label: "Careers", href: "/about" },
+                  { label: "Corporate Enquiry", href: "/contact" },
+                  { label: "Blog", href: "/about" },
+                  { label: "Contact Us", href: "/contact" },
+                ].map((item) => (
+                  <Link
+                    key={item.label}
+                    href={item.href}
+                    onClick={() => setMenuOpen(false)}
+                    className="block border-b border-[#F3F4F6] px-4 py-2.5 text-sm text-[#1E1E1E] transition last:border-b-0 hover:bg-[#FFF8F8] hover:text-[#FF2D2D]"
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
 
         {/* Mobile Menu Toggle */}
