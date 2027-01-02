@@ -54,7 +54,7 @@ export function Navbar() {
             className="h-11 w-11 rounded-full object-cover shadow-sm"
           />
           <span className="text-lg font-extrabold tracking-tight text-[#1E1E1E]">
-            2XPROPERTIES
+            PROPERTIES
           </span>
         </Link>
 
@@ -211,6 +211,33 @@ export function Navbar() {
                   </Link>
                 );
               })}
+              <div className="mt-2 border-t border-[#E5E7EB] pt-2">
+                <p className="px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#6B7280]">
+                  Account &amp; Services
+                </p>
+                <div className="grid grid-cols-2 gap-1 text-xs font-semibold">
+                  {[
+                    { label: "Buyer Dashboard", href: "/dashboard" },
+                    { label: "Seller Dashboard", href: "/seller-dashboard" },
+                    { label: "Plans", href: "/plans" },
+                    { label: "Services", href: "/services" },
+                    { label: "Map View", href: "/map" },
+                    { label: "Valuation", href: "/valuation" },
+                    { label: "Notifications", href: "/notifications" },
+                    { label: "Contact Us", href: "/contact" },
+                  ].map((sub) => (
+                    <Link
+                      key={sub.label}
+                      href={sub.href}
+                      onClick={() => setMobileOpen(false)}
+                      className="rounded-lg px-3 py-2 text-[#1E1E1E] transition hover:bg-white hover:text-[#FF2D2D]"
+                    >
+                      {sub.label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+
               <div className="mt-3 grid grid-cols-2 gap-2.5 border-t border-[#E5E7EB] pt-4">
                 <Link
                   href="/post-property"
