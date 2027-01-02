@@ -252,10 +252,11 @@ export function SmartSearchBar() {
         })}
       </div>
 
-      <form
-        onSubmit={handleSearch}
-        className="relative z-30 flex flex-col gap-2 rounded-2xl border border-[#E5E7EB] bg-white/95 p-2 shadow-2xl backdrop-blur-md lg:flex-row lg:items-center lg:gap-0 lg:p-2"
-      >
+      <div className="overflow-visible rounded-2xl border border-[#E5E7EB] bg-white/95 shadow-2xl backdrop-blur-md">
+        <form
+          onSubmit={handleSearch}
+          className="relative z-30 flex flex-col gap-2 p-2 lg:flex-row lg:items-center lg:gap-0 lg:p-2"
+        >
         {/* 1. Purpose */}
         <div className="relative lg:w-44">
           <button
@@ -619,8 +620,8 @@ export function SmartSearchBar() {
         )}
       </div>
 
-      {/* Quick Sub-Filters Bar (Full House / Land-Plot / BHK / Status / New Builder Projects) */}
-      <div className="mt-2.5 flex flex-wrap items-center justify-center gap-3 rounded-xl border border-[#E5E7EB]/80 bg-white/95 px-4 py-2.5 text-xs shadow-sm backdrop-blur-md sm:justify-between">
+      {/* Quick Sub-Filters Strip (Unified inside the same card) */}
+      <div className="flex flex-wrap items-center justify-center gap-3 border-t border-[#F3F4F6] px-4 py-2.5 text-xs sm:justify-between">
         <div className="flex items-center gap-4">
           <label className="flex cursor-pointer items-center gap-1.5 font-medium text-[#1E1E1E]">
             <input
@@ -681,6 +682,7 @@ export function SmartSearchBar() {
             New Builder Projects
           </label>
         </div>
+      </div>
       </div>
     </div>
   );
