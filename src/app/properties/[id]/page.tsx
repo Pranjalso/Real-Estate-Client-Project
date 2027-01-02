@@ -18,6 +18,10 @@ import {
 import { PROPERTIES, formatPrice } from "@/data/properties";
 import { PropertyCard } from "@/components/property/PropertyCard";
 
+export function generateStaticParams() {
+  return PROPERTIES.map((p) => ({ id: p.id }));
+}
+
 export default async function PropertyDetailPage({
   params,
 }: {
