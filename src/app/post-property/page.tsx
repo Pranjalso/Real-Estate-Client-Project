@@ -64,8 +64,9 @@ export default function PostPropertyPage() {
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h1 className="text-2xl font-extrabold sm:text-3xl">
-              Sell or Rent Your Property For Free
+            <h1 className="text-2xl font-semibold tracking-tight text-[#1E1E1E] sm:text-3xl">
+              Sell or Rent Your Property{" "}
+              <span className="font-bold text-[#FF2D2D]">For Free</span>
             </h1>
             <p className="text-xs text-[#6B7280]">
               Step {step} of 4 • Conditional {category} ({adType}) Form
